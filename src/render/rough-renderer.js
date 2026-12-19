@@ -96,7 +96,9 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
     const box=definition?.box[state]??[150,150];
     const scale=operation.options?.s??1;
     if(!Number.isFinite(scale)||scale<=0) throw new Error("Échelle de dessin invalide");
-    const group=svgElement(svg.ownerDocument,"g",{"data-draw-id":operation.id,"data-draw-name":operation.options?.nom??operation.id});
+    const name=operation.options?.nom??operation.id;
+    if(drawn.has(name)) throw new Error(`Nom d'objet déjà dessiné : ${name}`);
+    const group=svgElement(svg.ownerDocument,"g",{"data-draw-id":operation.id,"data-draw-name":name});
     svg.appendChild(group);
     const seed=operation.options?.seed??options.seed;
     if(operation.options?.personnage){
@@ -117,8 +119,6 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
       if(typeof definition.draw!=="function") throw new Error(`Dessin sans fonction draw : ${operation.id}`);
       definition.draw(group,p,state);
     }
-    const name=operation.options?.nom??operation.id;
-    if(drawn.has(name)) throw new Error(`Nom d'objet déjà dessiné : ${name}`);
     drawn.set(name,{group,operation,definition,state,box,scale});
     reveal(group,gsap,operation.options?.dureeTracé??1.1);
     return group;
@@ -128,11 +128,16 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
     if(!expanded||expanded.op!=="gb-expanded"||!Array.isArray(expanded.operations)) throw new TypeError("Composition développée invalide");
     clear();
     const anchors=new Map();
-    for(const operation of expanded.operations){
-      drawOperation(operation);
-      anchors.set(operation.options?.nom??operation.id,{x:operation.x,y:operation.y});
+    try {
+      for(const operation of expanded.operations){
+        drawOperation(operation);
+        anchors.set(operation.options?.nom??operation.id,{x:operation.x,y:operation.y});
+      }
+      drawConnectorLayer(svg,roughSvg,expanded,anchors,options);
+    } catch(error) {
+      clear();
+      throw error;
     }
-    drawConnectorLayer(svg,roughSvg,expanded,anchors,options);
     if(expanded.composition?.titre){
       const title=svgElement(svg.ownerDocument,"text",{x:options.width/2,y:32,"text-anchor":"middle","font-size":20,fill:options.ink,"font-family":"sans-serif"});
       title.textContent=expanded.composition.titre;
@@ -147,7 +152,6 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
     if(!/^animate-[1-4]$/.test(animation)) throw new Error("Animation inconnue");
     const timeline=gsap?.timeline();
     if(!timeline) return null;
-    const paths=[...entry.group.querySelectorAll("path")];
     if(animation==="animate-1"||animation==="animate-2"){
       timeline.fromTo(entry.group,{opacity:0.35},{opacity:1,duration:0.45,yoyo:true,repeat:animation==="animate-2"?1:0});
     }else if(animation==="animate-3"){
