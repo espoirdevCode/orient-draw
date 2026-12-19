@@ -1,5 +1,4 @@
 import { drawCharacter } from "./character.js";
-import { getTemplate } from "../templates/index.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const DEFAULTS = Object.freeze({ width:960, height:540, ink:"#27272a", accent:"#2563eb", seed:17 });
@@ -68,7 +67,7 @@ function drawConnectorLayer(svg, roughSvg, expanded, anchors, options) {
 function drawSpeechBubble(group, roughSvg, document, text, x, y, options) {
   const width=Math.min(210,Math.max(90,text.length*7+28));
   const height=42;
-  roughNode(group,roughSvg,"roundedRect",[x-width/2,y-height-22,width,height,8],{...options,stroke:options.accent});
+  roughNode(group,roughSvg,"rectangle",[x-width/2,y-height-22,width,height],{...options,stroke:options.accent});
   const label=svgElement(document,"text",{x,y:y-height/2-22,"text-anchor":"middle","font-size":14,fill:options.ink});
   label.textContent=text;
   group.appendChild(label);
@@ -89,11 +88,12 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
 
   function drawOperation(operation){
     if(operation.op!=="dw") throw new Error(`Opération non prise en charge : ${operation.op}`);
-    const definition=registry.get(operation.id);
-    if(!definition) throw new Error(`Dessin inconnu : ${operation.id}`);
-    const state=operation.options?.etat??definition.defaut;
-    if(!definition.etats.includes(state)) throw new Error(`État inconnu pour ${operation.id} : ${state}`);
-    const box=definition.box[state];
+    const isCharacter=Boolean(operation.options?.personnage);
+    const definition=isCharacter ? null : registry.get(operation.id);
+    if(!isCharacter&&!definition) throw new Error(`Dessin inconnu : ${operation.id}`);
+    const state=operation.options?.etat??definition?.defaut??"debout";
+    if(definition&&!definition.etats.includes(state)) throw new Error(`État inconnu pour ${operation.id} : ${state}`);
+    const box=definition?.box[state]??[150,150];
     const scale=operation.options?.s??1;
     if(!Number.isFinite(scale)||scale<=0) throw new Error("Échelle de dessin invalide");
     const group=svgElement(svg.ownerDocument,"g",{"data-draw-id":operation.id,"data-draw-name":operation.options?.nom??operation.id});
@@ -114,6 +114,7 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
         },
         E:(x,y,w,h,style={})=>roughNode(group,roughSvg,"ellipse",[x,y,w,h],{seed,stroke:options.ink,...style})
       };
+      if(typeof definition.draw!=="function") throw new Error(`Dessin sans fonction draw : ${operation.id}`);
       definition.draw(group,p,state);
     }
     const name=operation.options?.nom??operation.id;
