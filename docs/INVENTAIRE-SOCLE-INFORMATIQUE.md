@@ -2,11 +2,11 @@
 
 ## État du registre
 
-Le registre contient **58 objets** :
+Le registre contient **67 objets** :
 - 6 objets fondamentaux ;
 - 7 objets informatiques ;
 - 11 composants spécialisés ;
-- 34 objets transversaux issus du classement de priorité de `BESOINS-DESSINS.md`.
+- 34 objets transversaux et 9 dessins explicitement demandés issus du classement de priorité de `BESOINS-DESSINS.md`.
 
 ## Lot transversal publié
 
@@ -58,6 +58,24 @@ Source : [prioritaires-suite.js](../src/objects/prioritaires-suite.js).
 
 - Source du deuxième lot : [prioritaires-suite.js](../src/objects/prioritaires-suite.js).
 
+
+
+## Dessins explicitement demandés par les modules
+
+| Identifiant | États |
+|---|---|
+| `réservoir` | vide, plein, niveau-bas, fuite |
+| `bâtiment` | terrain-vide, fondations, murs, toit, fini |
+| `panneau-solaire` | nuit, jour, ombré, incliné |
+| `mur-peint` | brut, enduit, peint, défaut |
+| `pot-de-peinture` | fermé, ouvert, vide |
+| `eniac` | arrêté, en-calcul, panneaux-allumés |
+| `corps-humain` | repos, mouvement, zone-surlignée, vue-des-organes |
+| `cerveau` | au-repos, en-activité, zone-surlignée |
+| `neurone` | repos, signal |
+
+Source : [explicites.js](../src/objects/explicites.js).
+
 ## Décision de compatibilité des identifiants
 
 Le besoin métier utilise des noms français avec apostrophes, notamment `ampoule-d'idée`. Le validateur initial rejetait les apostrophes alors que le référentiel les exige. Le motif d'identifiant accepte désormais les apostrophes internes (droite ou typographique), sans autoriser les espaces, les caractères spéciaux isolés ni les tirets en bordure.
@@ -66,15 +84,15 @@ Les anciens identifiants déjà publiés ne sont pas renommés afin de ne pas ca
 
 ## Démonstration
 
-- Galerie : [galerie.html](../demo/galerie.html) — 45 objets spécialisés et transversaux.
+- Galerie : [galerie.html](../demo/galerie.html) — 54 objets spécialisés et transversaux.
 - Source du premier lot : [prioritaires.js](../src/objects/prioritaires.js).
 - Registre : [index.js](../src/objects/index.js).
 
 ## Preuves techniques exécutées dans cette session
 
-- Construction du registre : **58 définitions acceptées**.
-- Manifeste : **58 entrées**.
-- États parcourus : **136**.
+- Construction du registre : **67 définitions acceptées**.
+- Manifeste : **67 entrées**.
+- États parcourus : **168**.
 - Dessin de chaque état : **1 158 primitives générées**, aucune exception.
 - Recherche : loupe, ampoule, mètre ruban et graphique en courbe résolus par alias.
 
