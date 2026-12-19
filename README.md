@@ -94,3 +94,9 @@ Le premier socle ESM est en place :
 - tests natifs Node et contrôle du contrat des archétypes.
 
 Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md). Aucun dessin concret ni rendu Rough.js/GSAP n’est encore livré. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
+
+## Gabarits et personnages v0
+
+Le dépôt contient désormais les 24 gabarits du besoin et un contrat de personnage structuré (corps, pose, tenue, cible). Le dépliage produit des placements `dw` nommés ; les relations restent explicites pour le futur renderer. Les connecteurs, flèches, bulles et dessins Rough.js ne sont pas encore rendus.
+
+Voir [le contrat gabarits/personnages](docs/GABARITS-PERSONNAGES-v0.md) et les tests [templates.test.js](tests/templates.test.js).
