@@ -96,12 +96,12 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
   const options={...DEFAULTS,...settings};
   const roughSvg=rough.svg(svg);
   const drawn=new Map();
-  let drawSequence=0;
+  let batchRendering=false;
 
   function clear(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     drawn.clear();
-    drawSequence=0;
+    batchRendering=false;
   }
 
   function drawOperation(operation){
@@ -138,7 +138,7 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
       definition.draw(group,p,state);
     }
     drawn.set(name,{group,operation,definition,state,box,scale});
-    reveal(group,gsap,operation.options?.dureeTracé??1.1,drawSequence++,options);
+    if(!batchRendering) reveal(group,gsap,operation.options?.dureeTracé??1.1,0,options);
     return group;
   }
 
@@ -147,6 +147,7 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
     clear();
     const anchors=new Map();
     try {
+      batchRendering=true;
       for(const operation of expanded.operations){
         drawOperation(operation);
         anchors.set(operation.options?.nom??operation.id,{x:operation.x,y:operation.y});
@@ -155,12 +156,15 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
     } catch(error) {
       clear();
       throw error;
+    } finally {
+      batchRendering=false;
     }
     if(expanded.composition?.titre){
       const title=svgElement(svg.ownerDocument,"text",{x:options.width/2,y:32,"text-anchor":"middle","font-size":20,fill:options.ink,"font-family":"sans-serif"});
       title.textContent=expanded.composition.titre;
       svg.appendChild(title);
     }
+    reveal(svg,gsap,1.1,0,options);
     return {svg,drawn:new Map(drawn)};
   }
 
