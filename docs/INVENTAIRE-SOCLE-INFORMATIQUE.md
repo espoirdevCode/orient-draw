@@ -1,44 +1,56 @@
-# Inventaire du socle informatique — 19 décembre 2026
+# Inventaire du catalogue prioritaire — 19 décembre 2026
 
-## État publié
+## État du registre
 
-Le registre ORIENT Draw contient **24 objets** :
+Le registre contient **44 objets** :
 - 6 objets fondamentaux ;
-- 7 objets informatiques déjà présents ;
-- 11 objets spécialisés ajoutés dans `src/objects/systemes-et-reseau.js`.
+- 7 objets informatiques ;
+- 11 composants spécialisés ;
+- 20 objets transversaux issus du classement de priorité de `BESOINS-DESSINS.md`.
 
-## Catalogue spécialisé ajouté
+## Lot transversal publié
 
-| Identifiant | Objet | États |
-|---|---|---|
-| `ecran` | Écran d’ordinateur | allumé, éteint |
-| `unite-centrale` | Unité centrale | arrêtée, en fonctionnement |
-| `routeur-wifi` | Routeur Wi-Fi | connecté, déconnecté |
-| `cable-ethernet` | Câble Ethernet | branché, débranché |
-| `serveur-informatique` | Serveur informatique | actif, arrêté |
-| `carte-mere` | Carte mère | complète |
-| `disque-ssd` | Disque SSD | normal |
-| `base-de-donnees` | Base de données | vide, remplie |
-| `navigateur-web` | Navigateur web | page ouverte, chargement |
-| `editeur-de-code` | Éditeur de code | code visible |
-| `corbeille-informatique` | Corbeille de l’ordinateur | vide, contient des fichiers |
+| Identifiant canonique | États |
+|---|---|
+| `personne` | debout, assise, lève-la-main, marche, pointe, porte-un-objet, parle, réfléchit, inquiète, contente |
+| `bulle-de-parole` | vide, parole, question, alerte |
+| `flèche` | droite, gauche, double-sens, bloquée |
+| `loupe` | repos, grossissement, inspection |
+| `casque-de-chantier` | posé, porté |
+| `panneau-de-sécurité` | information, danger, interdiction, obligation |
+| `registre-et-cahier` | fermé, ouvert, rempli |
+| `tableau-de-bord` | vide, mesures, alerte |
+| `groupe-de-personnes` | réunion, file-d'attente, cercle, équipe-au-travail |
+| `ampoule-d'idée` | éteinte, allumée, idée |
+| `client-et-vendeur` | échange, vente-conclue |
+| `coche-et-croix` | neutre, validé, refusé |
+| `gants-de-protection` | posés, enfilés |
+| `graphique-en-courbe` | axes, courbe-tracée, point-surligné |
+| `livre-de-loi` | fermé, ouvert |
+| `mètre-ruban` | rangé, mesure |
+| `calculatrice` | éteinte, saisie, résultat |
+| `tampon` | encre, validé |
+| `facture` | brouillon, émise, payée |
+| `soleil` | lever, midi, coucher |
 
-Chaque définition comporte un titre, des alias, des mots-clés, une justification pédagogique, un archétype, des états, une boîte par état et une fonction de dessin Rough.js.
+## Décision de compatibilité des identifiants
 
-## Accès et démonstration
+Le besoin métier utilise des noms français avec apostrophes, notamment `ampoule-d'idée`. Le validateur initial rejetait les apostrophes alors que le référentiel les exige. Le motif d'identifiant accepte désormais les apostrophes internes (droite ou typographique), sans autoriser les espaces, les caractères spéciaux isolés ni les tirets en bordure.
 
-- Registre : `createFundamentalRegistry()`.
-- Export public : `SYSTEMES_RESEAU_OBJECTS`.
-- Galerie interactive : [demo/galerie.html](../demo/galerie.html).
-- Scène narrative : [demo/dessins.html](../demo/dessins.html).
+Les anciens identifiants déjà publiés ne sont pas renommés afin de ne pas casser les références existantes. Les nouvelles entrées reprennent les identifiants canoniques du référentiel.
 
-La galerie charge Rough.js et GSAP depuis un CDN. Le module de dessin reste utilisable sans GSAP, mais le tracé progressif n’est alors pas animé.
+## Démonstration
 
-## Validation effectuée dans cette session
+- Galerie : [galerie.html](../demo/galerie.html) — 31 objets spécialisés et transversaux.
+- Source du lot : [prioritaires.js](../src/objects/prioritaires.js).
+- Registre : [index.js](../src/objects/index.js).
 
-- Compilation syntaxique du module de catalogue : réussie.
-- Vérification de l’émission de primitives pour chaque état des 11 objets : réussie.
-- Construction du registre avec les 24 définitions : réussie.
-- Recherche des alias « routeur Wi-Fi », « motherboard », « éditeur de programmation » et « corbeille » : résultats attendus.
+## Preuves techniques exécutées dans cette session
 
-**Non effectué :** exécution de `npm test`, `npm run check` et revue visuelle dans un vrai navigateur. L'environnement de travail ne permettait pas de cloner GitHub pour lancer ces commandes. Ne pas considérer la livraison visuelle comme validée tant que ces vérifications n'ont pas été exécutées.
+- Construction du registre : **44 définitions acceptées**.
+- Manifeste : **44 entrées**.
+- États parcourus : **98**.
+- Dessin de chaque état : **1 305 primitives générées**, aucune exception.
+- Recherche : loupe, ampoule, mètre ruban et graphique en courbe résolus par alias.
+
+**À faire avant de qualifier la livraison de validée :** exécuter `npm test`, `npm run check`, puis ouvrir la galerie dans un navigateur et contrôler les dessins à différentes largeurs. Ces commandes n'ont pas été exécutées dans un environnement Node complet pendant cette session.

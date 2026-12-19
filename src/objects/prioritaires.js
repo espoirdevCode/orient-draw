@@ -21,7 +21,7 @@ function person(p,x,y,s=1,pose="debout",outfit="civil"){
 }
 export const PRIORITY_OBJECTS=Object.freeze([
 ["personne",def("Personne","personnes","personne",["debout","assise","lève-la-main","marche","pointe","porte-un-objet","parle","réfléchit","inquiète","contente"],[100,150],"Représenter un apprenant, un professionnel ou un interlocuteur qui agit dans la scène.",(g,p,s)=>{
- if(s==="assise"){L(p,p.x-12*p.s,p.y+12*p.s,p.x+18*p.s,p.y+12*p.s,{strokeWidth:4});L(p,p.x-12*p.s,p.y+12*p.s,p.x-12*p.s,p.y+34*p.s,{strokeWidth:4});person(p,-5,0,.8,"debout");L(p,p.x-5*p.s,p.y+18*p.s,p.x+24*p.s,p.y+18*p.s,{strokeWidth:4});}
+ if(s==="assise"){L(p,-12,12,18,12,{strokeWidth:4});L(p,-12,12,-12,34,{strokeWidth:4});person(p,-5,0,.8,"debout");L(p,-5,18,24,18,{strokeWidth:4});}
  else if(s==="marche"){person(p,-2,0,1,"pointe");L(p,p.x-4*p.s,p.y+23*p.s,p.x-24*p.s,p.y+39*p.s,{strokeWidth:4});L(p,p.x+4*p.s,p.y+23*p.s,p.x+22*p.s,p.y+34*p.s,{strokeWidth:4});}
  else person(p,0,0,1,s==="réfléchit"?"debout":s);
  T(p,s.toUpperCase(),0,76,8,{fill:slate});

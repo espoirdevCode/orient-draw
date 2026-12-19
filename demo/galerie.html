@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f4f5">
-<title>ORIENT Draw — Bibliothèque informatique</title>
+<title>ORIENT Draw — Bibliothèque pédagogique</title>
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18181b;background:#f4f4f5}
 *{box-sizing:border-box}body{margin:0}main{width:min(1240px,100%);margin:auto;padding:28px 20px 48px}
@@ -37,7 +37,7 @@ footer{margin-top:18px;color:#71717a;font-size:12px;line-height:1.5}
 </head>
 <body>
 <main>
-<header><div><div class="eyebrow">ORIENT Draw · Bibliothèque de référence</div><h1>Les composants informatiques</h1><p class="intro">Des dessins pédagogiques réutilisables. Chaque objet possède sa silhouette, ses détails utiles et, lorsque cela a un sens, plusieurs états visuels.</p></div><div class="count" id="count">Catalogue en préparation</div></header>
+<header><div><div class="eyebrow">ORIENT Draw · Bibliothèque de référence</div><h1>Les dessins pédagogiques prioritaires</h1><p class="intro">Les objets les plus réutilisés dans les modules ORIENT : personnages, documents, sécurité, outils, communication et informatique. Chaque dessin possède ses propres détails et états pédagogiques.</p></div><div class="count" id="count">Catalogue en préparation</div></header>
 <div id="status" role="status" aria-live="polite">Chargement du moteur de dessin…</div>
 <section class="grid" id="gallery" aria-label="Objets informatiques"></section>
 <footer>Les tracés sont générés localement à partir des définitions ORIENT Draw. Les animations respectent le réglage de réduction des mouvements du navigateur.</footer>
@@ -94,7 +94,7 @@ async function boot(){
    ]);
    const api=apiModule,rough=roughModule.default||roughModule,gsap=gsapModule?.gsap||gsapModule?.default||null;
    const registry=api.createFundamentalRegistry();
-   const objects=api.SYSTEMES_RESEAU_OBJECTS.map(([id])=>id);
+   const objects=[...api.PRIORITY_OBJECTS,...api.SYSTEMES_RESEAU_OBJECTS].map(([id])=>id);
    for(const id of objects)gallery.append(makeCard(api,rough,gsap,registry,id));
    count.textContent=objects.length+" objets spécialisés";
    status.textContent=gsap?"Bibliothèque chargée · tracé progressif actif.":"Bibliothèque chargée · mode dessin statique (GSAP indisponible).";

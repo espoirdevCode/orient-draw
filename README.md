@@ -93,10 +93,10 @@ Le premier socle ESM est en place :
 - constructeurs d’opérations structurées `dw`, `da` et `gb` ;
 - tests natifs Node et contrôle du contrat des archétypes.
 
-Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Le catalogue contient maintenant 24 objets enregistrés : 6 objets fondamentaux, 7 objets informatiques et 11 composants spécialisés (écran, unité centrale, réseau, serveur, carte mère, SSD, base de données, navigateur, éditeur de code et corbeille). La galerie [galerie.html](demo/galerie.html) expose ces 11 nouveaux dessins avec sélection d'état et rejeu du tracé. La scène [dessins.html](demo/dessins.html) reste la démonstration narrative de composition. La couverture des 623 objets du besoin global n'est pas achevée ; la bibliothèque doit être étendue par familles et validée visuellement avant synchronisation dans les kits.
+Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Le catalogue contient maintenant 44 objets enregistrés : 6 objets fondamentaux, 7 objets informatiques, 11 composants spécialisés et 20 objets transversaux prioritaires (écran, unité centrale, réseau, serveur, carte mère, SSD, base de données, navigateur, éditeur de code et corbeille). La galerie [galerie.html](demo/galerie.html) expose les 31 dessins spécialisés et transversaux avec sélection d'état et rejeu du tracé. La scène [dessins.html](demo/dessins.html) reste la démonstration narrative de composition. La couverture des 623 objets du besoin global n'est pas achevée ; la bibliothèque doit être étendue par familles et validée visuellement avant synchronisation dans les kits.
 
 ## Gabarits et personnages v0
 
-Le dépôt contient les 24 gabarits, un contrat de personnage structuré et 24 objets pédagogiques enregistrés. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées sous forme de connecteurs. Les compositions spécialisées des 24 gabarits restent à compléter.
+Le dépôt contient les 24 gabarits, un contrat de personnage structuré et 44 objets pédagogiques enregistrés. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées sous forme de connecteurs. Les compositions spécialisées des 24 gabarits restent à compléter.
 
 Voir [le contrat gabarits/personnages](docs/GABARITS-PERSONNAGES-v0.md) et les tests [templates.test.js](tests/templates.test.js) et [objects.test.js](tests/objects.test.js).
