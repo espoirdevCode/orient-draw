@@ -6,26 +6,26 @@
   <meta name="theme-color" content="#f4f4f5">
   <title>ORIENT Draw — Démonstration pédagogique</title>
   <style>
-    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#f4f4f5; color:#18181b; }
+    :root { color-scheme:dark; font-family:Inter,ui-sans-serif,system-ui,sans-serif; background:#0c0f12; color:#f8fafc; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; }
+    body { margin:0; min-height:100vh; background:#0c0f12; }
     main { width:min(1120px,100%); margin:0 auto; padding:28px 20px 40px; }
     header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:20px; }
-    .eyebrow { color:#52525b; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:7px 0 5px; font-size:clamp(24px,4vw,36px); letter-spacing:-.04em; }
-    .intro { margin:0; color:#52525b; max-width:620px; line-height:1.55; }
-    .stage { overflow:hidden; border:1px solid #d4d4d8; border-radius:18px; background:#fff; }
-    svg { display:block; width:100%; height:auto; min-height:280px; }
-    .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:14px; border-top:1px solid #e4e4e7; }
-    button { appearance:none; border:1px solid #d4d4d8; border-radius:10px; padding:10px 14px; color:#18181b; background:#fff; font:600 13px system-ui, sans-serif; cursor:pointer; }
-    button.primary { color:#fff; background:#2563eb; border-color:#2563eb; }
-    button:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
+    .eyebrow { color:#94a3b8; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:7px 0 5px; font-size:clamp(24px,4vw,36px); letter-spacing:-.04em; color:#f8fafc; }
+    .intro { margin:0; color:#cbd5e1; max-width:620px; line-height:1.55; }
+    .stage { overflow:hidden; border:8px solid #5b4632; border-radius:14px; background:#0c0f12; box-shadow:inset 0 0 36px rgba(0,0,0,.45); }
+    svg { display:block; width:100%; height:auto; min-height:280px; background:#0c0f12; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:14px; border-top:1px solid #334155; background:#111820; }
+    button { appearance:none; border:1px solid #475569; border-radius:999px; padding:10px 14px; color:#f8fafc; background:#1e293b; font:600 13px system-ui,sans-serif; cursor:pointer; }
+    button.primary { color:#161306; background:#fde047; border-color:#fde047; }
+    button:focus-visible { outline:3px solid #38bdf8; outline-offset:2px; }
     button:disabled { opacity:.45; cursor:not-allowed; }
-    #status { margin-left:auto; color:#52525b; font-size:12px; }
+    #status { margin-left:auto; color:#94a3b8; font-size:12px; }
     .notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
-    .note { padding:14px; border:1px solid #e4e4e7; border-radius:12px; background:#fff; }
-    .note strong { display:block; margin-bottom:5px; font-size:13px; }
-    .note span { color:#52525b; font-size:12px; line-height:1.5; }
+    .note { padding:14px; border:1px solid #334155; border-radius:12px; background:#111820; }
+    .note strong { display:block; margin-bottom:5px; font-size:13px; color:#fde047; }
+    .note span { color:#cbd5e1; font-size:12px; line-height:1.5; }
     @media(max-width:640px) { main { padding:20px 12px 28px; } header { display:block; } .notes { grid-template-columns:1fr; } #status { width:100%; margin:4px 0 0; } }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; } }
   </style>
@@ -65,12 +65,12 @@
     let renderer=null, api=null, state="allumé", focused=false, mode="fallback";
     const NS="http://www.w3.org/2000/svg";
     function el(tag,attrs,parent=svg){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));parent.appendChild(n);return n;}
-    function txt(value,x,y,size=14){const n=el("text",{x,y,fill:"#27272a","font-size":size,"font-family":"system-ui,sans-serif"});n.textContent=value;return n;}
+    function txt(value,x,y,size=14){const n=el("text",{x,y,fill:"#f8fafc","font-size":size,"font-family":"system-ui,sans-serif"});n.textContent=value;return n;}
     function fallback(){
       svg.replaceChildren();
       const title=el("title",{id:"scene-title"});title.textContent="Découverte d’un poste informatique";
       const desc=el("desc",{id:"scene-desc"});desc.textContent="Une personne montre un ordinateur, un clavier, une souris, un document et un dossier.";
-      const g=el("g",{fill:"none",stroke:"#27272a","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
+      const g=el("g",{fill:"none",stroke:"#f8fafc","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
       el("path",{d:"M300 448H900M345 448L330 510M855 448L870 510"},g);
       el("rect",{x:465,y:190,width:260,height:175,rx:8,fill:"#fafafa"},g);
       el("rect",{x:482,y:207,width:226,height:132,fill:state==="allumé"?"#dbeafe":"#e4e4e7"},g);
@@ -86,12 +86,12 @@
       txt("DÉCOUVRIR UN POSTE INFORMATIQUE",480,90,19);txt("AMINA",170,475,13);txt("ÉCRAN",580,180,12);txt("UNITÉ CENTRALE",748,438,11);txt("CLAVIER",550,465,12);txt("SOURIS",690,465,12);txt("DOCUMENT",770,275,11);txt("DOSSIER",855,285,11);
     }
     function update(){document.querySelector("#power").textContent=state==="allumé"?"Éteindre l’écran":"Allumer l’écran";document.querySelector("#focus").textContent=focused?"Retirer la mise en évidence":"Mettre le clavier en évidence";}
-    function render(){buttons.forEach(x=>x.disabled=true);try{if(renderer){const person=api.createCharacter({id:"amina",pose:"pointe",tenue:"civil",cible:{type:"objet",id:"ordinateur-de-bureau"}});const ops=[api.dw("bureau",500,438,{nom:"bureau",s:1}),api.dw("ordinateur-de-bureau",485,355,{nom:"ordinateur",etat:state,s:1.05}),api.dw("clavier",475,397,{nom:"clavier",s:.9}),api.dw("souris-informatique",610,397,{nom:"souris",s:.85}),api.dw("document-papier",750,360,{nom:"document",s:.82}),api.dw("dossier",850,360,{nom:"dossier",s:.78}),api.dw("personne",175,292,{nom:"amina",s:1.08,personnage:person})];renderer.renderExpanded({op:"gb-expanded",id:"scène-de-métier",operations:ops,composition:{titre:"DÉCOUVRIR UN POSTE INFORMATIQUE",relations:[{source:"amina",cible:"ordinateur"}]}});}else fallback();status.textContent=mode==="rough"?"Scène dessinée · Rough.js":"Rendu de secours actif · sans dépendance CDN";}catch(e){console.error(e);renderer=null;mode="fallback";fallback();status.textContent="Moteur indisponible : "+(e.message||"erreur");}finally{buttons.forEach(x=>x.disabled=false);update();}}
+    function render(){buttons.forEach(x=>x.disabled=true);try{if(renderer){const person=api.createCharacter({id:"amina",pose:"pointe",tenue:"civil",cible:{type:"objet",id:"ordinateur-de-bureau"}});const ops=[api.dw("bureau",500,438,{nom:"bureau",s:1}),api.dw("ordinateur-de-bureau",485,355,{nom:"ordinateur",etat:state,s:1.05}),api.dw("clavier",475,397,{nom:"clavier",s:.9}),api.dw("souris-informatique",610,397,{nom:"souris",s:.85}),api.dw("document-papier",750,360,{nom:"document",s:.82}),api.dw("dossier",850,360,{nom:"dossier",s:.78}),api.dw("personne",175,292,{nom:"amina",s:1.08,personnage:person})];renderer.renderExpanded({op:"gb-expanded",id:"scène-de-métier",operations:ops,composition:{titre:"DÉCOUVRIR UN POSTE INFORMATIQUE",relations:[{source:"amina",cible:"ordinateur"}]}});}else fallback();status.textContent=mode==="rough"?"Scène dessinée · Rough.js + GSAP":mode==="rough-static"?"Scène dessinée · Rough.js (animation indisponible)":"Rendu de secours actif · sans dépendance CDN";}catch(e){console.error(e);renderer=null;mode="fallback";fallback();status.textContent="Moteur indisponible : "+(e.message||"erreur");}finally{buttons.forEach(x=>x.disabled=false);update();}}
     document.querySelector("#replay").addEventListener("click",render);
     document.querySelector("#power").addEventListener("click",()=>{state=state==="allumé"?"éteint":"allumé";render();});
-    document.querySelector("#focus").addEventListener("click",()=>{focused=!focused;if(renderer&&mode==="rough"){try{renderer.animate("clavier","animate-2");}catch(e){console.warn(e);}}else fallback();status.textContent=focused?"Clavier mis en évidence.":"Mise en évidence retirée.";update();});
+    document.querySelector("#focus").addEventListener("click",()=>{focused=!focused;if(renderer){if(mode==="rough"){try{renderer.animate("clavier","animate-2");}catch(e){console.warn(e);}}}else fallback();status.textContent=focused?"Clavier mis en évidence.":"Mise en évidence retirée.";update();});
     document.querySelector("#clear").addEventListener("click",()=>{if(renderer)renderer.clear();else svg.replaceChildren();status.textContent="Scène effacée.";});
-    async function boot(){status.textContent="Chargement de Rough.js…";try{let rm;try{rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm");}catch(e){rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.esm.js");}api=await import("../src/index.js");let gsap=null;try{const gm=await import("https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm");gsap=gm.gsap||gm.default||null;}catch(e){console.warn("GSAP facultatif indisponible",e);}renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:rm.default||rm,gsap,width:960,height:540,seed:23});mode="rough";render();}catch(e){console.error("Initialisation ORIENT Draw",e);mode="fallback";fallback();status.textContent="Mode de secours : "+(e.message||"CDN indisponible");buttons.forEach(x=>x.disabled=false);update();}}
+    async function boot(){status.textContent="Chargement de Rough.js…";try{let rm;try{rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm");}catch(e){rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.esm.js");}api=await import("../src/index.js");let gsap=null;try{const gm=await import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm");gsap=gm.gsap||gm.default||null;}catch(e){console.warn("GSAP facultatif indisponible",e);}renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:rm.default||rm,gsap,width:960,height:540,seed:4242,ink:"#f8fafc",accent:"#fde047",roughness:1,bowing:.8,strokeWidth:2,fillStyle:"hachure",hachureAngle:-36,hachureGap:7,fillWeight:.85});mode=gsap?"rough":"rough-static";render();}catch(e){console.error("Initialisation ORIENT Draw",e);mode="fallback";fallback();status.textContent="Mode de secours : "+(e.message||"CDN indisponible");buttons.forEach(x=>x.disabled=false);update();}}
     fallback();
     status.textContent="Aperçu disponible · chargement du moteur Rough.js…";
     boot();
