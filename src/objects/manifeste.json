@@ -110,6 +110,44 @@
     "animations": []
   },
   {
+    "id": "barre-des-tâches",
+    "cat": "interface",
+    "titre": "Barre des tâches",
+    "aliases": [
+      "taskbar",
+      "barre système"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "applications ouvertes",
+      "notification",
+      "bureau"
+    ],
+    "quand": "Montrer la barre qui donne accès aux applications ouvertes et aux notifications.",
+    "jamais-quand": "Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.",
+    "etats": [
+      "vide",
+      "application-ouverte",
+      "notification"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        210,
+        110
+      ],
+      "application-ouverte": [
+        210,
+        110
+      ],
+      "notification": [
+        210,
+        110
+      ]
+    },
+    "animations": []
+  },
+  {
     "id": "base-de-donnees",
     "cat": "informatique",
     "titre": "Base de données",
@@ -189,6 +227,44 @@
       "fini": [
         200,
         205
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "boulier",
+    "cat": "histoire de l'informatique",
+    "titre": "Boulier",
+    "aliases": [
+      "abaque",
+      "abacus"
+    ],
+    "archetype": "instrument",
+    "mots": [
+      "calcul manuel",
+      "boules",
+      "histoire du calcul"
+    ],
+    "quand": "Montrer un outil ancien qui permet d'effectuer des calculs en déplaçant des boules sur des tiges.",
+    "jamais-quand": "Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.",
+    "etats": [
+      "repos",
+      "addition",
+      "résultat"
+    ],
+    "defaut": "repos",
+    "box": {
+      "repos": [
+        180,
+        170
+      ],
+      "addition": [
+        180,
+        170
+      ],
+      "résultat": [
+        180,
+        170
       ]
     },
     "animations": []
@@ -1203,6 +1279,51 @@
     "animations": []
   },
   {
+    "id": "fenêtre-de-logiciel",
+    "cat": "interface",
+    "titre": "Fenêtre de logiciel",
+    "aliases": [
+      "fenêtre",
+      "window",
+      "fenêtre d'application"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "barre de titre",
+      "réduire",
+      "agrandir",
+      "fermer"
+    ],
+    "quand": "Expliquer les parties d'une fenêtre et les actions réduire, agrandir et fermer.",
+    "jamais-quand": "Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.",
+    "etats": [
+      "active",
+      "réduite",
+      "agrandie",
+      "fermée"
+    ],
+    "defaut": "active",
+    "box": {
+      "active": [
+        220,
+        190
+      ],
+      "réduite": [
+        220,
+        190
+      ],
+      "agrandie": [
+        220,
+        190
+      ],
+      "fermée": [
+        220,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
     "id": "flèche",
     "cat": "symboles",
     "titre": "Flèche",
@@ -1648,6 +1769,46 @@
     "animations": []
   },
   {
+    "id": "menu-démarrer",
+    "cat": "interface",
+    "titre": "Menu Démarrer",
+    "aliases": [
+      "start menu",
+      "menu windows",
+      "menu démarrer"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "applications",
+      "arrêter",
+      "paramètres",
+      "système"
+    ],
+    "quand": "Montrer le menu qui donne accès aux applications, aux paramètres et à l'arrêt de l'ordinateur.",
+    "jamais-quand": "Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.",
+    "etats": [
+      "fermé",
+      "ouvert",
+      "arrêt-selectionné"
+    ],
+    "defaut": "fermé",
+    "box": {
+      "fermé": [
+        190,
+        180
+      ],
+      "ouvert": [
+        190,
+        180
+      ],
+      "arrêt-selectionné": [
+        190,
+        180
+      ]
+    },
+    "animations": []
+  },
+  {
     "id": "mètre-ruban",
     "cat": "mesure",
     "titre": "Mètre ruban",
@@ -2009,6 +2170,52 @@
     "animations": []
   },
   {
+    "id": "paramètres",
+    "cat": "interface",
+    "titre": "Paramètres",
+    "aliases": [
+      "settings",
+      "réglages",
+      "configuration"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "volume",
+      "luminosité",
+      "réseau wifi",
+      "langue",
+      "date et heure"
+    ],
+    "quand": "Présenter les réglages essentiels de l'ordinateur : réseau, affichage et volume.",
+    "jamais-quand": "Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.",
+    "etats": [
+      "accueil",
+      "wifi",
+      "affichage",
+      "son"
+    ],
+    "defaut": "accueil",
+    "box": {
+      "accueil": [
+        190,
+        180
+      ],
+      "wifi": [
+        190,
+        180
+      ],
+      "affichage": [
+        190,
+        180
+      ],
+      "son": [
+        190,
+        180
+      ]
+    },
+    "animations": []
+  },
+  {
     "id": "personne",
     "cat": "personnes",
     "titre": "Personne",
@@ -2227,6 +2434,46 @@
       "rempli": [
         150,
         170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "réseau-informatique",
+    "cat": "réseaux",
+    "titre": "Réseau informatique",
+    "aliases": [
+      "network",
+      "réseau",
+      "internet"
+    ],
+    "archetype": "flux",
+    "mots": [
+      "ordinateurs reliés",
+      "connexion",
+      "échange de données",
+      "réseau local"
+    ],
+    "quand": "Expliquer comment des ordinateurs se relient pour échanger des informations.",
+    "jamais-quand": "Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.",
+    "etats": [
+      "deux-machines",
+      "local",
+      "internet"
+    ],
+    "defaut": "deux-machines",
+    "box": {
+      "deux-machines": [
+        210,
+        180
+      ],
+      "local": [
+        210,
+        180
+      ],
+      "internet": [
+        210,
+        180
       ]
     },
     "animations": []

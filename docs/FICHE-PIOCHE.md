@@ -1,6 +1,6 @@
 # Fiche de pioche ORIENT Draw
 
-> 67 dessins · index inversé généré automatiquement.
+> 73 dessins · index inversé généré automatiquement.
 
 Choisir l'objet à partir de la narration, puis vérifier son état et sa justification. Ne pas ajouter un dessin décoratif.
 
@@ -22,6 +22,12 @@ Choisir l'objet à partir de la narration, puis vérifier son état et sa justif
 - État par défaut : équilibre · états disponibles : équilibre, penche-gauche, penche-droite
 - Ne jamais utiliser quand : Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.
 
+## Barre des tâches — `barre-des-tâches`
+- Déclencheurs : barre, des, tâches, taskbar, barre système, applications ouvertes, notification, bureau
+- Quand : Montrer la barre qui donne accès aux applications ouvertes et aux notifications.
+- État par défaut : vide · états disponibles : vide, application-ouverte, notification
+- Ne jamais utiliser quand : Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.
+
 ## Base de données — `base-de-donnees`
 - Déclencheurs : base, de, donnees, database, BDD, données structurées, tables, enregistrements, requête
 - Quand : Expliquer visuellement un composant ou une notion informatique.
@@ -33,6 +39,12 @@ Choisir l'objet à partir de la narration, puis vérifier son état et sa justif
 - Quand : Montrer les étapes principales de construction d'un bâtiment, du terrain à l'ouvrage terminé.
 - État par défaut : terrain-vide · états disponibles : terrain-vide, fondations, murs, toit, fini
 - Ne jamais utiliser quand : Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.
+
+## Boulier — `boulier`
+- Déclencheurs : boulier, abaque, abacus, calcul manuel, boules, histoire du calcul
+- Quand : Montrer un outil ancien qui permet d'effectuer des calculs en déplaçant des boules sur des tiges.
+- État par défaut : repos · états disponibles : repos, addition, résultat
+- Ne jamais utiliser quand : Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.
 
 ## Budget — `budget`
 - Déclencheurs : budget, budget prévisionnel, budgeting, recettes, dépenses, argent, prévision
@@ -196,6 +208,12 @@ Choisir l'objet à partir de la narration, puis vérifier son état et sa justif
 - État par défaut : vierge · états disponibles : vierge, remplie, payée, impayée, brouillon, émise
 - Ne jamais utiliser quand : Ne pas substituer ce dessin à une photographie ou à un plan technique coté.
 
+## Fenêtre de logiciel — `fenêtre-de-logiciel`
+- Déclencheurs : fenêtre, de, logiciel, window, fenêtre d'application, barre de titre, réduire, agrandir, fermer
+- Quand : Expliquer les parties d'une fenêtre et les actions réduire, agrandir et fermer.
+- État par défaut : active · états disponibles : active, réduite, agrandie, fermée
+- Ne jamais utiliser quand : Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.
+
 ## Flèche — `flèche`
 - Déclencheurs : flèche, arrow, sens, direction, relation, liaison, étape
 - Quand : Indiquer un sens, une relation, une étape ou un transfert entre deux éléments.
@@ -268,6 +286,12 @@ Choisir l'objet à partir de la narration, puis vérifier son état et sa justif
 - État par défaut : normal · états disponibles : normal
 - Ne jamais utiliser quand : Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.
 
+## Menu Démarrer — `menu-démarrer`
+- Déclencheurs : menu, démarrer, start menu, menu windows, menu démarrer, applications, arrêter, paramètres, système
+- Quand : Montrer le menu qui donne accès aux applications, aux paramètres et à l'arrêt de l'ordinateur.
+- État par défaut : fermé · états disponibles : fermé, ouvert, arrêt-selectionné
+- Ne jamais utiliser quand : Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.
+
 ## Mètre ruban — `mètre-ruban`
 - Déclencheurs : mètre, ruban, ruban-mètre, metre, tape measure, longueur, dimension, mesurer
 - Quand : Mesurer une longueur ou une distance dans un exercice pratique.
@@ -322,6 +346,12 @@ Choisir l'objet à partir de la narration, puis vérifier son état et sa justif
 - État par défaut : nuit · états disponibles : nuit, jour, ombré, incliné
 - Ne jamais utiliser quand : Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.
 
+## Paramètres — `paramètres`
+- Déclencheurs : paramètres, settings, réglages, configuration, volume, luminosité, réseau wifi, langue, date et heure
+- Quand : Présenter les réglages essentiels de l'ordinateur : réseau, affichage et volume.
+- État par défaut : accueil · états disponibles : accueil, wifi, affichage, son
+- Ne jamais utiliser quand : Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.
+
 ## Personne — `personne`
 - Déclencheurs : personne, person, humain, apprenant, professionnel, individu, personnage, utilisateur
 - Quand : Représenter un apprenant, un professionnel ou un interlocuteur qui agit dans la scène.
@@ -351,6 +381,12 @@ Choisir l'objet à partir de la narration, puis vérifier son état et sa justif
 - Quand : Présenter un registre de suivi, un cahier de notes ou une trace écrite.
 - État par défaut : fermé · états disponibles : fermé, ouvert, ligne-ajoutée, rempli
 - Ne jamais utiliser quand : Ne pas substituer ce dessin à une photographie ou à un plan technique coté.
+
+## Réseau informatique — `réseau-informatique`
+- Déclencheurs : réseau, informatique, network, internet, ordinateurs reliés, connexion, échange de données, réseau local
+- Quand : Expliquer comment des ordinateurs se relient pour échanger des informations.
+- État par défaut : deux-machines · états disponibles : deux-machines, local, internet
+- Ne jamais utiliser quand : Ne pas remplacer une capture d'écran réelle lorsqu'une interface précise doit être reproduite.
 
 ## Réservoir — `réservoir`
 - Déclencheurs : réservoir, cuve, tank, réserve d'eau, stockage, liquide, niveau, eau

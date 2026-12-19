@@ -1,6 +1,6 @@
 # Catalogue ORIENT Draw
 
-> 67 objets enregistrés · 30 catégories · généré automatiquement par `npm run catalogue`.
+> 73 objets enregistrés · 32 catégories · généré automatiquement par `npm run catalogue`.
 
 Les identifiants sont canoniques. Les alias servent uniquement à la recherche. Les états en gras sont les états par défaut.
 
@@ -80,6 +80,7 @@ Les identifiants sont canoniques. Les alias servent uniquement à la recherche. 
 
 | Identifiant | Objet | États | Archétype |
 |---|---|---|---|
+| `boulier` | Boulier | **repos**, addition, résultat | instrument |
 | `eniac` | ENIAC | **arrêté**, en-calcul, panneaux-allumés | machine |
 
 ## hygiène
@@ -120,6 +121,15 @@ Les identifiants sont canoniques. Les alias servent uniquement à la recherche. 
 | `smartphone` | Smartphone | **normal** | machine |
 | `souris-informatique` | Souris | **normal** | périphérique |
 | `unite-centrale` | Unité centrale | arrêtée, **en-fonctionnement** | machine |
+
+## interface
+
+| Identifiant | Objet | États | Archétype |
+|---|---|---|---|
+| `barre-des-tâches` | Barre des tâches | **vide**, application-ouverte, notification | écran |
+| `fenêtre-de-logiciel` | Fenêtre de logiciel | **active**, réduite, agrandie, fermée | écran |
+| `menu-démarrer` | Menu Démarrer | **fermé**, ouvert, arrêt-selectionné | écran |
+| `paramètres` | Paramètres | **accueil**, wifi, affichage, son | écran |
 
 ## justice
 
@@ -165,6 +175,12 @@ Les identifiants sont canoniques. Les alias servent uniquement à la recherche. 
 |---|---|---|---|
 | `groupe-de-personnes` | Groupe de personnes | **réunion**, file-d'attente, cercle, équipe-au-travail | personne |
 | `personne` | Personne | **debout**, assise, lève-la-main, marche, pointe, porte-un-objet, parle, réfléchit, inquiète, contente | personne |
+
+## réseaux
+
+| Identifiant | Objet | États | Archétype |
+|---|---|---|---|
+| `réseau-informatique` | Réseau informatique | **deux-machines**, local, internet | flux |
 
 ## santé
 

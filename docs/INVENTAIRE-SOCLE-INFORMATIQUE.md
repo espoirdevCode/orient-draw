@@ -2,7 +2,7 @@
 
 ## État du registre
 
-Le registre contient **67 objets** :
+Le registre contient **73 objets** :
 - 6 objets fondamentaux ;
 - 7 objets informatiques ;
 - 11 composants spécialisés ;
@@ -76,6 +76,21 @@ Source : [prioritaires-suite.js](../src/objects/prioritaires-suite.js).
 
 Source : [explicites.js](../src/objects/explicites.js).
 
+
+
+## Objets d'interface et de réseau pour TR07
+
+| Identifiant | États |
+|---|---|
+| `boulier` | repos, addition, résultat |
+| `fenêtre-de-logiciel` | active, réduite, agrandie, fermée |
+| `menu-démarrer` | fermé, ouvert, arrêt-selectionné |
+| `barre-des-tâches` | vide, application-ouverte, notification |
+| `paramètres` | accueil, wifi, affichage, son |
+| `réseau-informatique` | deux-machines, local, internet |
+
+Source : [tr07-interfaces.js](../src/objects/tr07-interfaces.js).
+
 ## Décision de compatibilité des identifiants
 
 Le besoin métier utilise des noms français avec apostrophes, notamment `ampoule-d'idée`. Le validateur initial rejetait les apostrophes alors que le référentiel les exige. Le motif d'identifiant accepte désormais les apostrophes internes (droite ou typographique), sans autoriser les espaces, les caractères spéciaux isolés ni les tirets en bordure.
@@ -84,16 +99,16 @@ Les anciens identifiants déjà publiés ne sont pas renommés afin de ne pas ca
 
 ## Démonstration
 
-- Galerie : [galerie.html](../demo/galerie.html) — 54 objets spécialisés et transversaux.
+- Galerie : [galerie.html](../demo/galerie.html) — 60 objets spécialisés et transversaux.
 - Source du premier lot : [prioritaires.js](../src/objects/prioritaires.js).
 - Registre : [index.js](../src/objects/index.js).
 
 ## Preuves techniques exécutées dans cette session
 
-- Construction du registre : **67 définitions acceptées**.
-- Manifeste : **67 entrées**.
-- États parcourus : **190**.
-- Dessin de chaque état des 43 objets prioritaires et explicites : **1 906 primitives générées**, aucune exception.
+- Construction du registre : **73 définitions acceptées**.
+- Manifeste : **73 entrées**.
+- États parcourus : **210**.
+- Dessin de chaque état des 49 objets prioritaires, explicites et interface : **1 906 primitives générées**, aucune exception.
 - Recherche : loupe, ampoule, mètre ruban et graphique en courbe résolus par alias.
 
 **À faire avant de qualifier la livraison de validée :** exécuter `npm test`, `npm run check`, puis ouvrir la galerie dans un navigateur et contrôler les dessins à différentes largeurs. Ces commandes n'ont pas été exécutées dans un environnement Node complet pendant cette session.
