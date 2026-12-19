@@ -94,7 +94,7 @@ async function boot(){
    ]);
    const api=apiModule,rough=roughModule.default||roughModule,gsap=gsapModule?.gsap||gsapModule?.default||null;
    const registry=api.createFundamentalRegistry();
-   const objects=[...api.PRIORITY_OBJECTS,...api.PRIORITY_OBJECTS_2,...api.SYSTEMES_RESEAU_OBJECTS].map(([id])=>id);
+   const objects=[...api.PRIORITY_OBJECTS,...api.PRIORITY_OBJECTS_2,...api.EXPLICIT_OBJECTS,...api.SYSTEMES_RESEAU_OBJECTS].map(([id])=>id);
    for(const id of objects)gallery.append(makeCard(api,rough,gsap,registry,id));
    count.textContent=objects.length+" objets spécialisés";
    status.textContent=gsap?"Bibliothèque chargée · tracé progressif actif.":"Bibliothèque chargée · mode dessin statique (GSAP indisponible).";

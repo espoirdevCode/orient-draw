@@ -5,4 +5,4 @@ export { createCharacter, listCharacterOptions } from "./characters/index.js";
 export { TEMPLATES, getTemplate, listTemplates, expandTemplate, expandCharacterTemplate } from "./templates/index.js";
 export { characterGeometry, drawCharacter } from "./render/character.js";
 export { createRoughRenderer } from "./render/rough-renderer.js";
-export { FUNDAMENTAL_OBJECTS, INFORMATIQUE_OBJECTS, SYSTEMES_RESEAU_OBJECTS, PRIORITY_OBJECTS, PRIORITY_OBJECTS_2, createFundamentalRegistry } from "./objects/index.js";
+export { FUNDAMENTAL_OBJECTS, INFORMATIQUE_OBJECTS, SYSTEMES_RESEAU_OBJECTS, PRIORITY_OBJECTS, PRIORITY_OBJECTS_2, EXPLICIT_OBJECTS, createFundamentalRegistry } from "./objects/index.js";
