@@ -17,7 +17,7 @@
     .stage { overflow:hidden; border:1px solid #d4d4d8; border-radius:18px; background:#fff; }
     svg { display:block; width:100%; height:auto; min-height:280px; }
     .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:14px; border-top:1px solid #e4e4e7; }
-    button { appearance:none; border:1px solid #d4d4d8; border-radius:10px; padding:10px 14px; color:#18181b; background:#fff; font:600 13px inherit; cursor:pointer; }
+    button { appearance:none; border:1px solid #d4d4d8; border-radius:10px; padding:10px 14px; color:#18181b; background:#fff; font:600 13px system-ui, sans-serif; cursor:pointer; }
     button.primary { color:#fff; background:#2563eb; border-color:#2563eb; }
     button:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
     button:disabled { opacity:.45; cursor:not-allowed; }
@@ -67,6 +67,7 @@
     const status = document.querySelector("#status");
     const buttons = [...document.querySelectorAll("button")];
     const registry = createFundamentalRegistry();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const renderer = createRoughRenderer({ svg, registry, rough, gsap, width:960, height:540, seed:23 });
     let screenState = "allumé";
 
@@ -79,8 +80,8 @@
         op:"gb-expanded",
         id:"scène-de-métier",
         operations:[
-          dw("bureau", 500, 438, {nom:"bureau", s:1}),
-          dw("ordinateur-de-bureau", 485, 276, {nom:"ordinateur", etat:screenState, s:1.05}),
+          dw("bureau", 500, 438, {nom:"bureau", s:1, dureeTracé: reducedMotion ? 0.12 : 1.1}),
+          dw("ordinateur-de-bureau", 485, 276, {nom:"ordinateur", etat:screenState, s:1.05, dureeTracé: reducedMotion ? 0.12 : 1.1}),
           dw("clavier", 475, 374, {nom:"clavier", s:.9}),
           dw("souris-informatique", 610, 375, {nom:"souris", s:.85}),
           dw("document-papier", 750, 365, {nom:"document", s:.82}),
@@ -115,6 +116,7 @@
       render();
     });
     document.querySelector("#focus").addEventListener("click", () => {
+      if (reducedMotion) { status.textContent = "Animation désactivée par votre préférence de mouvement réduit."; return; }
       try {
         renderer.animate("clavier", "animate-2");
         status.textContent = "Le clavier est mis en évidence.";
@@ -125,9 +127,6 @@
       status.textContent = "Scène effacée.";
     });
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.globalTimeline.timeScale(4);
-    }
     render();
   </script>
 </body>
