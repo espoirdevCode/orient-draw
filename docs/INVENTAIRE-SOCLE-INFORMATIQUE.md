@@ -13,24 +13,24 @@ Le registre contient **67 objets** :
 | Identifiant canonique | États |
 |---|---|
 | `personne` | debout, assise, lève-la-main, marche, pointe, porte-un-objet, parle, réfléchit, inquiète, contente |
-| `bulle-de-parole` | vide, parole, question, alerte |
-| `flèche` | droite, gauche, double-sens, bloquée |
-| `loupe` | repos, grossissement, inspection |
+| `bulle-de-parole` | vide, texte, réponse, parole, question, alerte |
+| `flèche` | droite, gauche, double-sens, bloquée, apparaît, pulse |
+| `loupe` | loin, sur-un-détail, repos, grossissement, inspection |
 | `casque-de-chantier` | posé, porté |
-| `panneau-de-sécurité` | information, danger, interdiction, obligation |
-| `registre-et-cahier` | fermé, ouvert, rempli |
-| `tableau-de-bord` | vide, mesures, alerte |
+| `panneau-de-sécurité` | interdiction, danger, obligation, secours, information |
+| `registre-et-cahier` | fermé, ouvert, ligne-ajoutée, rempli |
+| `tableau-de-bord` | vide, indicateurs, mesures, alerte |
 | `groupe-de-personnes` | réunion, file-d'attente, cercle, équipe-au-travail |
 | `ampoule-d'idée` | éteinte, allumée, idée |
-| `client-et-vendeur` | échange, vente-conclue |
-| `coche-et-croix` | neutre, validé, refusé |
+| `client-et-vendeur` | accueil, conseil, négociation, échange, vente-conclue |
+| `coche-et-croix` | coche, croix, neutre, validé, refusé |
 | `gants-de-protection` | posés, enfilés |
 | `graphique-en-courbe` | axes, courbe-tracée, point-surligné |
 | `livre-de-loi` | fermé, ouvert |
-| `mètre-ruban` | rangé, mesure |
-| `calculatrice` | éteinte, saisie, résultat |
-| `tampon` | encre, validé |
-| `facture` | brouillon, émise, payée |
+| `mètre-ruban` | enroulé, déroulé, rangé, mesure |
+| `calculatrice` | éteinte, calcul, saisie, résultat |
+| `tampon` | posé, appuyé, encre, validé |
+| `facture` | vierge, remplie, payée, impayée, brouillon, émise |
 | `soleil` | lever, midi, coucher |
 
 
