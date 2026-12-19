@@ -1,0 +1,60 @@
+# Gabarits et personnages — contrat v0
+
+## Référence fonctionnelle
+
+Le catalogue reprend les 24 compositions du §2 de `BESOINS-DESSINS.md`. Les coordonnées sont placées sur une toile de 960 × 540 et restent dans la zone verticale autorisée (aucun centre sous y=448). Les points fournis sont des ancres de placement, pas les dimensions finales des objets : le renderer devra calculer les boîtes à partir de `box[etat]`, de l'échelle et de l'ancre.
+
+## Catalogue
+
+Les identifiants canoniques sont en minuscules ASCII avec tirets pour conserver la compatibilité avec les noms de gabarits de la spécification. Les titres restent en français accentué.
+
+| Identifiant | Éléments attendus |
+|---|---:|
+| processus-en-trois-temps | 3 |
+| processus-en-etapes-numerotees | 3–5 |
+| comparaison-a-deux-colonnes | 2 |
+| avant-et-apres | 2 |
+| bon-et-mauvais-geste | 2 |
+| frise-chronologique | 3–5 |
+| cycle-ferme | 3–6 |
+| pyramide-a-niveaux | 3–5 |
+| entonnoir | 2–5 |
+| balance-a-deux-plateaux | 2 |
+| organigramme-simple | 3–5 |
+| tableau-de-valeurs-travaille | 2–5 |
+| schema-en-couches | 3–5 |
+| personnage-en-action | 2 |
+| dialogue-a-deux | 2 |
+| objet-central-et-legendes | 3–5 |
+| objet-eclate | 3–5 |
+| coupe-et-vue-de-dessus | 2 |
+| schema-de-circuit | 3–4 |
+| carte-et-itineraire | 3–6 |
+| graphique-construit-pas-a-pas | 2–5 |
+| simulation-d-interface | 2–5 |
+| liste-de-controle-dessinee | 2–5 |
+| scene-de-metier | 3–5 |
+
+## Personnage structuré
+
+`createCharacter` exige :
+- un corps de type `personne` ;
+- une pose parmi debout, assise, lève-la-main, pointe, porte-un-objet, parle, réfléchit, inquiète, contente ;
+- une tenue parmi civil, blouse-blanche, casque-de-chantier, uniforme, tablier, costume, gilet-de-sécurité, tenue-de-soudeur ;
+- une cible de type `objet`, `interlocuteur` ou `bulle`, avec identifiant ou texte non vide ;
+- une étiquette facultative de 12 caractères maximum.
+
+Le gabarit `personnage-en-action` impose également un objet cible placé dans la scène. Il ne suffit donc pas de fournir une bulle pour créer un personnage isolé.
+
+## Dépliage
+
+`expandTemplate(id, {items, relations, titre})` produit des placements `dw` structurés, accompagnés de métadonnées de composition. Les connecteurs, séparateurs, textes et formes spécifiques restent à dessiner par le renderer ; ils ne sont pas simulés dans cette version.
+
+`expandCharacterTemplate` construit le personnage structuré, place l'objet cible et enregistre la relation `agit-sur`.
+
+## Limites de ce lot
+
+- Les coordonnées sont des ancres initiales ; le calcul anti-chevauchement, les boîtes finales et le placement adaptatif mobile restent à implémenter.
+- Les connecteurs, flèches, bulles, titres et formes de fond ne sont pas encore rendus.
+- Les gabarits sont des contrats de composition, pas encore des illustrations Rough.js.
+- Aucun kit SKILL, moteur de cours ou base de données n'est modifié.
