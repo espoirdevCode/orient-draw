@@ -1,6 +1,6 @@
 # Contrat technique ORIENT Draw — v0
 
-**Statut :** socle initial implémenté ; rendu Rough.js/GSAP et expansion des gabarits non implémentés.
+**Statut :** registre, gabarits et premier adaptateur Rough.js implémentés ; animations spécialisées et démonstrateur navigateur restent à compléter.
 
 ## Runtime
 
@@ -47,7 +47,7 @@ Ces fonctions produisent des opérations structurées ; elles ne dessinent et n'
 ## Limites connues
 
 - Aucun objet concret n'est encore enregistré.
-- Aucun rendu Rough.js, tracé progressif `rev()` ou timeline GSAP n'est livré.
+- Un premier adaptateur Rough.js révèle les tracés SVG via GSAP ; les animations spécialisées par archétype restent à implémenter.
 - Les gabarits et personnages structurés sont disponibles en v0 ; les primitives visuelles spécifiques restent à implémenter.
 - La validation des personnages, des parties, des collisions d'alias et des zones de scène sera renforcée avant la livraison du catalogue.
 
@@ -58,4 +58,4 @@ Les 24 gabarits du besoin sont enregistrés dans `src/templates/index.js`. `expa
 
 `createCharacter` impose une pose, une tenue et une cible. `expandCharacterTemplate` exige que la cible soit un objet effectivement placé dans la scène et vérifie la cohérence entre les deux références.
 
-Voir [GABARITS-PERSONNAGES-v0.md](GABARITS-PERSONNAGES-v0.md). Les connecteurs, flèches, bulles, décors, calcul anti-chevauchement et rendu Rough.js restent à livrer.
+Voir [GABARITS-PERSONNAGES-v0.md](GABARITS-PERSONNAGES-v0.md) et [RENDERER-ROUGH-v0.md](RENDERER-ROUGH-v0.md). Le renderer v0 dessine les personnages structurés, révèle les tracés et connecte quelques relations ; les variantes visuelles de tous les gabarits, l'anti-chevauchement et l'accessibilité des animations restent à livrer.
