@@ -52,11 +52,20 @@ export function drawCharacter({ group, roughSvg, document, character, x, y, scal
   const common = { seed, stroke: ink, fill: "none", strokeWidth: 2.2 };
   const head = appendRough(group, roughSvg, "circle", [geometry.head.x,geometry.head.y,geometry.head.radius*2], common);
   appendLine(group, roughSvg, geometry.neck, common);
-  appendLine(group, roughSvg, geometry.body, common);
+  appendRough(group, roughSvg, "polygon", [[x-14*scale,y-32*scale],[x+14*scale,y-32*scale],[x+12*scale,y+22*scale],[x-12*scale,y+22*scale]], common);
   appendLine(group, roughSvg, geometry.leftArm, common);
   appendLine(group, roughSvg, geometry.rightArm, common);
   appendLine(group, roughSvg, geometry.leftLeg, common);
   appendLine(group, roughSvg, geometry.rightLeg, common);
+  for (const arm of [geometry.leftArm, geometry.rightArm]) {
+    appendRough(group, roughSvg, "circle", [arm.x2,arm.y2,6*scale], common);
+  }
+  for (const leg of [geometry.leftLeg, geometry.rightLeg]) {
+    appendRough(group, roughSvg, "line", [leg.x2,leg.y2,leg.x2+9*scale,leg.y2], common);
+  }
+  appendRough(group, roughSvg, "circle", [x-6*scale,geometry.head.y-3*scale,3*scale], common);
+  appendRough(group, roughSvg, "circle", [x+6*scale,geometry.head.y-3*scale,3*scale], common);
+  appendRough(group, roughSvg, "line", [x-5*scale,geometry.head.y+7*scale,x+5*scale,geometry.head.y+7*scale], common);
 
   const outfit = OUTFIT_MARKS[character.tenue];
   if (outfit === "casque") {
