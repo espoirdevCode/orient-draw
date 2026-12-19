@@ -59,6 +59,11 @@ L'arborescence est une cible de conception : elle sera ajustée après inventair
 
 Les opérateurs historiques du lecteur restent compatibles. Leur adaptation est hors du périmètre de ce dépôt tant que la bibliothèque autonome n'est pas construite et validée.
 
+## Décisions et plan d’exécution
+
+- [ADR-0001 — Source unique et frontière d’exécution](docs/ADR-0001-source-unique.md) tranche les anciennes références à `ORIENT-SKILL-MODULE/dessins/` : ce dépôt est canonique ; les kits sont des consommateurs synchronisés.
+- [Plan de réalisation — Phase 0](docs/PLAN-PHASE-0.md) décrit l’audit, les lots, les parcours et les preuves attendues.
+
 ## Plan de livraison
 
 - **Phase 0 — Fondations** : registre, contrat, archétypes, gabarits, personnages, validateur autonome, outils et démonstrateur.
@@ -77,4 +82,4 @@ Une phase n'est déclarée terminée qu'avec preuves : contrôles automatisés, 
 
 ## État
 
-Dépôt initialisé. La construction des dessins et des outils commence après l'audit des documents sources et la stabilisation du contrat.
+Dépôt documentaire audité. La source unique et le plan de phase 0 sont actés ; aucun moteur ni dessin n’est encore implémenté. L’implémentation commence par le contrat technique et les tests du registre.
