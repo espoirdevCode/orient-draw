@@ -31,7 +31,6 @@ footer{margin-top:14px;color:#94a3b8;font-size:13px}
 <script type="module">
 const svg=document.querySelector("#scene"),status=document.querySelector("#status");
 const NS="http://www.w3.org/2000/svg";
-function textNode(value,x,y,size=13){const n=document.createElementNS(NS,"text");n.setAttribute("x",x);n.setAttribute("y",y);n.setAttribute("fill","#f8fafc");n.setAttribute("font-size",size);n.setAttribute("text-anchor","middle");n.textContent=value;svg.appendChild(n);}
 async function boot(){
  try{
   const [rm,api,gm]=await Promise.all([
@@ -47,8 +46,6 @@ async function boot(){
   ];
   const operations=items.map(([id,x,y,s],i)=>api.dw(id,x,y,{nom:id,s,seed:1812+i}));
   renderer.renderExpanded({op:"gb-expanded",id:"galerie-informatique",operations,composition:{titre:"COMPRENDRE LES ÉLÉMENTS D'UN ORDINATEUR",relations:[]}});
-  textNode("ORDINATEUR PORTABLE",180,290,12);textNode("PROCESSEUR",480,290,12);textNode("MÉMOIRE VIVE",780,290,12);
-  textNode("STOCKAGE",180,545,12);textNode("SMARTPHONE",480,545,12);textNode("IMPRIMANTE",780,545,12);
   status.textContent=gsap?"7 illustrations détaillées · Rough.js + GSAP":"7 illustrations détaillées · Rough.js (animation statique)";
  }catch(error){console.error(error);status.textContent="Impossible de charger les illustrations : "+(error.message||"erreur");}
 }
