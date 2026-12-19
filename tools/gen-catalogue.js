@@ -33,7 +33,7 @@ const catalogue = [
 const pick = [
   "# Fiche de pioche ORIENT Draw",
   "",
-  `> ${manifest.length} dessins · index inversé généré automatiquement.\`,
+  `> ${manifest.length} dessins · index inversé généré automatiquement.`,
   "",
   "Choisir l'objet à partir de la narration, puis vérifier son état et sa justification. Ne pas ajouter un dessin décoratif.",
   "",
