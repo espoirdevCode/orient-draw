@@ -173,8 +173,15 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
         svg.appendChild(title);
       }
       batchRendering=false;
-      reveal(svg,gsap,1.1,0,options);
-      for(const operation of animations) animate(operation.name,operation.animation,operation.options??{});
+      const drawingTimeline=reveal(svg,gsap,1.1,0,options);
+      const runAnimations=()=>animations.forEach(operation=>animate(operation.name,operation.animation,operation.options??{}));
+      if(drawingTimeline){
+        activeTimelines.add(drawingTimeline);
+        drawingTimeline.eventCallback?.("onComplete",()=>activeTimelines.delete(drawingTimeline));
+        drawingTimeline.call(runAnimations);
+      }else{
+        runAnimations();
+      }
     } catch(error) {
       clear();
       throw error;
