@@ -13,7 +13,7 @@ test("dw reste une opération de dessin ordonnée",()=>{
 test("da cible uniquement un dessin déjà déclaré",()=>{
   const plan=adaptOperations([
     dw("ordinateur-de-bureau",120,180,{nom:"poste"}),
-    da("poste","animate-1",{vers:"allumé"})
+    da("poste","animate-1")
   ]);
   assert.deepEqual(plan.operations.map(item=>item.op),["dw","da"]);
   assert.throws(()=>adaptOperations([da("poste","animate-1")]),/sans dessin cible/);
