@@ -97,6 +97,6 @@ Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rou
 
 ## Gabarits et personnages v0
 
-Le dépôt contient les 24 gabarits, un contrat de personnage structuré et six objets fondamentaux. Le dépliage produit des placements `dw` nommés ; le renderer dessine les relations nommées sous forme de connecteurs. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées. Les compositions spécialisées des 24 gabarits restent à compléter.
+Le dépôt contient les 24 gabarits, un contrat de personnage structuré et six objets fondamentaux. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées sous forme de connecteurs. Les compositions spécialisées des 24 gabarits restent à compléter.
 
 Voir [le contrat gabarits/personnages](docs/GABARITS-PERSONNAGES-v0.md) et les tests [templates.test.js](tests/templates.test.js) et [objects.test.js](tests/objects.test.js).
