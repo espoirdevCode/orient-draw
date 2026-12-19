@@ -80,7 +80,7 @@ Une phase n'est déclarée terminée qu'avec preuves : contrôles automatisés, 
 - Connexion ou migration automatique de la base de données.
 - Génération manuelle des catalogues qui doivent être produits par les outils.
 
-## État
+## Catalogue généré\n\n- [Catalogue complet](docs/CATALOGUE.md) : objets, états, archétypes et états par défaut.\n- [Fiche de pioche](docs/FICHE-PIOCHE.md) : déclencheurs, usages et limites pédagogiques.\n- Manifeste machine : `src/objects/manifeste.json`.\n- Régénérer les trois fichiers : `npm run catalogue`.\n- `npm run check` vérifie aussi que le manifeste est synchronisé avec le registre.\n\n## État
 
 La source unique, le registre, les gabarits, les personnages et le premier renderer sont en place. Le catalogue fondamental et une démonstration navigateur sont maintenant publiés ; la validation visuelle multi-navigateurs reste à effectuer.
 
