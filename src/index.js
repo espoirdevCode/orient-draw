@@ -3,3 +3,5 @@ export { ARCHETYPES, getArchetype, listArchetypes } from "./archetypes/index.js"
 export { dw, da, gb } from "./api/operations.js";
 export { createCharacter, listCharacterOptions } from "./characters/index.js";
 export { TEMPLATES, getTemplate, listTemplates, expandTemplate, expandCharacterTemplate } from "./templates/index.js";
+export { characterGeometry, drawCharacter } from "./render/character.js";
+export { createRoughRenderer } from "./render/rough-renderer.js";
