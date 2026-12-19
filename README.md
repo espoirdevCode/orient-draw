@@ -82,7 +82,7 @@ Une phase n'est déclarée terminée qu'avec preuves : contrôles automatisés, 
 
 ## État
 
-Dépôt documentaire audité. La source unique et le plan de phase 0 sont actés ; aucun moteur ni dessin n’est encore implémenté. L’implémentation commence par le contrat technique et les tests du registre.
+La source unique, le registre, les gabarits, les personnages et le premier renderer sont en place. Le catalogue fondamental et une démonstration navigateur sont maintenant publiés ; la validation visuelle multi-navigateurs reste à effectuer.
 
 ## Socle technique v0
 
@@ -93,10 +93,10 @@ Le premier socle ESM est en place :
 - constructeurs d’opérations structurées `dw`, `da` et `gb` ;
 - tests natifs Node et contrôle du contrat des archétypes.
 
-Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Aucun catalogue complet d'objets métier n’est encore livré. Un premier adaptateur Rough.js/GSAP dessine les personnages structurés et révèle les tracés SVG ; il reste à enrichir les objets, les compositions visuelles et les animations spécialisées. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
+Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Un premier catalogue de six objets fondamentaux est disponible (ordinateur, clavier, souris, document, dossier et bureau). La démonstration [dessins.html](demo/dessins.html) présente une scène complète avec personnage, connecteur, tracé progressif, changement d’état de l’écran et mise en évidence du clavier. Le catalogue métier, les compositions spécialisées et les animations dédiées restent à enrichir. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
 
 ## Gabarits et personnages v0
 
-Le dépôt contient désormais les 24 gabarits du besoin et un contrat de personnage structuré (corps, pose, tenue, cible). Le dépliage produit des placements `dw` nommés ; les relations restent explicites pour le futur renderer. Les connecteurs, flèches, bulles et dessins Rough.js ne sont pas encore rendus.
+Le dépôt contient les 24 gabarits, un contrat de personnage structuré et six objets fondamentaux. Le dépliage produit des placements `dw` nommés ; le renderer dessine les relations nommées sous forme de connecteurs. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées. Les compositions spécialisées des 24 gabarits restent à compléter.
 
-Voir [le contrat gabarits/personnages](docs/GABARITS-PERSONNAGES-v0.md) et les tests [templates.test.js](tests/templates.test.js).
+Voir [le contrat gabarits/personnages](docs/GABARITS-PERSONNAGES-v0.md) et les tests [templates.test.js](tests/templates.test.js) et [objects.test.js](tests/objects.test.js).
