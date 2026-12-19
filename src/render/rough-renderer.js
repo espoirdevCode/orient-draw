@@ -10,7 +10,7 @@ function svgElement(document, name, attrs = {}) {
 }
 
 function roughNode(group, roughSvg, method, args, options) {
-  const node=roughSvg[method](...args,{seed:options.seed,roughness:options.roughness,bowing:options.bowing,strokeWidth:options.strokeWidth,fill:"none",fillStyle:options.fillStyle,hachureAngle:options.hachureAngle,hachureGap:options.hachureGap,fillWeight:options.fillWeight,...options});
+  const node=roughSvg[method](...args,{seed:options.seed,roughness:options.roughness??1,bowing:options.bowing??0.8,strokeWidth:options.strokeWidth??2,fill:"none",fillStyle:options.fillStyle??"hachure",hachureAngle:options.hachureAngle??-36,hachureGap:options.hachureGap??7,fillWeight:options.fillWeight??0.85,...options});
   group.appendChild(node);
   return node;
 }
