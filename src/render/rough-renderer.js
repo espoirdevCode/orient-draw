@@ -127,7 +127,7 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
       const p={
         x:operation.x,y:operation.y,s:scale,c:operation.options?.c??options.ink,
         seed,box,etat:state,options:operation.options??{},
-        O:(method,...args)=>roughNode(group,roughSvg,method,args,{seed,stroke:options.ink}),
+        O:(method,...args)=>{const style=args.length&&args[args.length-1]&&typeof args[args.length-1]==="object"&&!Array.isArray(args[args.length-1])?args.pop():{};return roughNode(group,roughSvg,method,args,{seed,stroke:options.ink,...style});},
         T:(value,x,y,style={})=>{
           const node=svgElement(svg.ownerDocument,"text",{x,y,fill:options.ink,"font-size":style.size??14,...style});
           node.textContent=String(value);group.appendChild(node);return node;
