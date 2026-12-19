@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0f12">
+<title>ORIENT Draw — Bibliothèque informatique</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0c0f12;color:#f8fafc}
+*{box-sizing:border-box}body{margin:0;background:#0c0f12}main{width:min(1120px,100%);margin:auto;padding:24px 18px 36px}
+header{margin-bottom:18px}.eyebrow{color:#94a3b8;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(24px,4vw,36px);margin:8px 0;color:#f8fafc;letter-spacing:-.04em}
+p{color:#cbd5e1;line-height:1.55;max-width:680px}.stage{border:7px solid #5b4632;border-radius:12px;overflow:hidden;background:#0c0f12}
+svg{display:block;width:100%;height:auto;background:#0c0f12}
+.status{padding:12px 14px;border-top:1px solid #334155;background:#111820;color:#cbd5e1;font-size:13px}
+a{color:#fde047;text-decoration:none}a:focus-visible{outline:2px solid #38bdf8;outline-offset:4px}
+footer{margin-top:14px;color:#94a3b8;font-size:13px}
+@media(max-width:600px){main{padding:18px 10px 28px}.stage{border-width:4px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">ORIENT Draw · Galerie de référence</div>
+<h1>Les objets de l’informatique</h1>
+<p>Une bibliothèque d’illustrations pédagogiques dessinées avec Rough.js. Chaque objet possède ses propres détails, sa silhouette et ses annotations.</p>
+</header>
+<section class="stage" aria-label="Galerie des illustrations informatiques">
+<svg id="scene" viewBox="0 0 960 610" role="img" aria-labelledby="title desc"><title id="title">Bibliothèque d'objets informatiques</title><desc id="desc">Ordinateur portable, processeur, mémoire vive, disque de stockage, smartphone, imprimante et clé USB dessinés à la craie.</desc></svg>
+<div class="status" id="status" role="status" aria-live="polite">Chargement du moteur de dessin…</div>
+</section>
+<footer><a href="./dessins.html">Retour à la démonstration principale</a></footer>
+</main>
+<script type="module">
+const svg=document.querySelector("#scene"),status=document.querySelector("#status");
+const NS="http://www.w3.org/2000/svg";
+function textNode(value,x,y,size=13){const n=document.createElementNS(NS,"text");n.setAttribute("x",x);n.setAttribute("y",y);n.setAttribute("fill","#f8fafc");n.setAttribute("font-size",size);n.setAttribute("text-anchor","middle");n.textContent=value;svg.appendChild(n);}
+async function boot(){
+ try{
+  const [rm,api,gm]=await Promise.all([
+   import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm"),
+   import("../src/index.js"),
+   import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm").catch(()=>null)
+  ]);
+  const gsap=gm?.gsap||gm?.default||null;
+  const renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:rm.default||rm,gsap,width:960,height:610,seed:1812,ink:"#f8fafc",accent:"#fde047",roughness:1.1,bowing:.9,strokeWidth:2.1,fillStyle:"hachure",hachureAngle:-36,hachureGap:5,fillWeight:.8});
+  const items=[
+   ["ordinateur-portable",180,190,.78],["processeur",480,190,1.05],["memoire-vive",780,190,.95],
+   ["disque-de-stockage",180,430,.95],["smartphone",480,430,.8],["imprimante",780,430,.82],["cle-usb",480,550,1]
+  ];
+  const operations=items.map(([id,x,y,s],i)=>api.dw(id,x,y,{nom:id,s,seed:1812+i}));
+  renderer.renderExpanded({op:"gb-expanded",id:"galerie-informatique",operations,composition:{titre:"COMPRENDRE LES ÉLÉMENTS D'UN ORDINATEUR",relations:[]}});
+  textNode("ORDINATEUR PORTABLE",180,290,12);textNode("PROCESSEUR",480,290,12);textNode("MÉMOIRE VIVE",780,290,12);
+  textNode("STOCKAGE",180,545,12);textNode("SMARTPHONE",480,545,12);textNode("IMPRIMANTE",780,545,12);
+  status.textContent=gsap?"7 illustrations détaillées · Rough.js + GSAP":"7 illustrations détaillées · Rough.js (animation statique)";
+ }catch(error){console.error(error);status.textContent="Impossible de charger les illustrations : "+(error.message||"erreur");}
+}
+boot();
+</script>
+</body></html>
