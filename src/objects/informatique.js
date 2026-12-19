@@ -57,7 +57,7 @@ export const INFORMATIQUE_OBJECTS = Object.freeze([
     }
   }],
   ["processeur", {
-    ...shared,titre:"Processeur",aliases:["CPU","puce","microprocesseur"],archetype:"composant",
+    ...shared,titre:"Processeur",aliases:["CPU","puce","microprocesseur"],archetype:"outil",
     mots:["calcul","traitement","unité de calcul"],box:{normal:[130,130]},
     draw(group,p){
       R(p,-42,-42,84,84,{...metal,strokeWidth:2.5});
@@ -102,7 +102,7 @@ export const INFORMATIQUE_OBJECTS = Object.freeze([
     }
   }],
   ["smartphone", {
-    ...shared,titre:"Smartphone",aliases:["téléphone","téléphone portable","mobile"],archetype:"appareil",
+    ...shared,titre:"Smartphone",aliases:["téléphone","téléphone portable","mobile"],archetype:"machine",
     mots:["application","écran tactile","communication"],box:{normal:[100,160]},
     draw(group,p){
       R(p,-34,-66,68,132,{...dark,strokeWidth:2.5});
@@ -118,7 +118,7 @@ export const INFORMATIQUE_OBJECTS = Object.freeze([
     }
   }],
   ["imprimante", {
-    ...shared,titre:"Imprimante",aliases:["printer","imprimante papier"],archetype:"peripherique",
+    ...shared,titre:"Imprimante",aliases:["printer","imprimante papier"],archetype:"périphérique",
     mots:["impression","papier","document imprimé"],box:{normal:[170,140]},
     draw(group,p){
       P(p,[[-62,-8],[-48,-39],[48,-39],[62,-8]],{...metal,strokeWidth:2});
@@ -131,7 +131,7 @@ export const INFORMATIQUE_OBJECTS = Object.freeze([
     }
   }],
   ["cle-usb", {
-    ...shared,titre:"Clé USB",aliases:["clé mémoire","flash disk","mémoire USB"],archetype:"stockage",
+    ...shared,titre:"Clé USB",aliases:["clé mémoire","flash disk","mémoire USB"],archetype:"conteneur",
     mots:["transfert de fichiers","stockage amovible"],box:{normal:[150,90]},
     draw(group,p){
       R(p,-55,-20,88,40,{...dark,strokeWidth:2.2});
