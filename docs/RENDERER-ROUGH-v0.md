@@ -57,7 +57,7 @@ La page [`demo/dessins.html`](../demo/dessins.html) compose ces objets avec un p
 - Le catalogue reste un socle de six objets, pas encore une couverture complète des besoins métier.
 - Les connecteurs automatiques ne couvrent que les relations nommées et quelques gabarits séquentiels, cycliques et hiérarchiques.
 - Les variantes visuelles des 24 gabarits (fonds, séparateurs, tableaux, pyramides, balance, carte, interface, etc.) restent à compléter.
-- Les poses ont une géométrie de base ; l'assise détaillée, les mains, les gestes fins et les accessoires métier nécessitent une itération de revue visuelle.
+- Les poses ont une géométrie de base ; les expressions, les gestes fins, les accessoires métier et les postures assises nécessitent encore une revue visuelle.
 - Le rendu mobile, le calcul anti-chevauchement et les dimensions réelles par boîte restent à valider dans un navigateur.
 
 Ce module est un premier renderer exploitable, pas une validation de la qualité pédagogique ou artistique finale.
