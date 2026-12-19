@@ -1,12 +1,12 @@
-# Inventaire du catalogue prioritaire — 19 décembre 2026
+# Inventaire du catalogue ORIENT Draw — 19 décembre 2026
 
 ## État du registre
 
-Le registre contient **44 objets** :
+Le registre contient **58 objets** :
 - 6 objets fondamentaux ;
 - 7 objets informatiques ;
 - 11 composants spécialisés ;
-- 20 objets transversaux issus du classement de priorité de `BESOINS-DESSINS.md`.
+- 34 objets transversaux issus du classement de priorité de `BESOINS-DESSINS.md`.
 
 ## Lot transversal publié
 
@@ -33,6 +33,31 @@ Le registre contient **44 objets** :
 | `facture` | brouillon, émise, payée |
 | `soleil` | lever, midi, coucher |
 
+
+
+## Deuxième lot transversal publié
+
+| Identifiant canonique | États |
+|---|---|
+| `multimètre` | éteint, mesure-tension, mesure-courant, mesure-résistance |
+| `camion` | vide, chargé, roule, en-panne |
+| `document-pdf` | fermé, ouvert, signé |
+| `lavabo-et-savon` | vide, eau-qui-coule |
+| `carnet-de-santé` | fermé, ouvert, vaccin-coché |
+| `contrat` | brouillon, signé, rompu |
+| `lunettes-et-bouchons-de-protection` | portés |
+| `balance-de-décision` | pour, contre |
+| `cadenas` | ouvert, fermé, forcé |
+| `budget` | vide, recettes, dépenses, déficit |
+| `gilet-de-sécurité` | porté, visible |
+| `pile-de-pièces-et-billets` | petite, grande |
+| `balance-de-justice` | équilibre, penche-gauche, penche-droite |
+| `masque-de-protection` | posé, porté |
+
+Source : [prioritaires-suite.js](../src/objects/prioritaires-suite.js).
+
+- Source du deuxième lot : [prioritaires-suite.js](../src/objects/prioritaires-suite.js).
+
 ## Décision de compatibilité des identifiants
 
 Le besoin métier utilise des noms français avec apostrophes, notamment `ampoule-d'idée`. Le validateur initial rejetait les apostrophes alors que le référentiel les exige. Le motif d'identifiant accepte désormais les apostrophes internes (droite ou typographique), sans autoriser les espaces, les caractères spéciaux isolés ni les tirets en bordure.
@@ -41,16 +66,16 @@ Les anciens identifiants déjà publiés ne sont pas renommés afin de ne pas ca
 
 ## Démonstration
 
-- Galerie : [galerie.html](../demo/galerie.html) — 31 objets spécialisés et transversaux.
-- Source du lot : [prioritaires.js](../src/objects/prioritaires.js).
+- Galerie : [galerie.html](../demo/galerie.html) — 45 objets spécialisés et transversaux.
+- Source du premier lot : [prioritaires.js](../src/objects/prioritaires.js).
 - Registre : [index.js](../src/objects/index.js).
 
 ## Preuves techniques exécutées dans cette session
 
-- Construction du registre : **44 définitions acceptées**.
-- Manifeste : **44 entrées**.
-- États parcourus : **98**.
-- Dessin de chaque état : **1 305 primitives générées**, aucune exception.
+- Construction du registre : **58 définitions acceptées**.
+- Manifeste : **58 entrées**.
+- États parcourus : **136**.
+- Dessin de chaque état : **1 158 primitives générées**, aucune exception.
 - Recherche : loupe, ampoule, mètre ruban et graphique en courbe résolus par alias.
 
 **À faire avant de qualifier la livraison de validée :** exécuter `npm test`, `npm run check`, puis ouvrir la galerie dans un navigateur et contrôler les dessins à différentes largeurs. Ces commandes n'ont pas été exécutées dans un environnement Node complet pendant cette session.
