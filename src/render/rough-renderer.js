@@ -1,7 +1,7 @@
 import { drawCharacter } from "./character.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const DEFAULTS = Object.freeze({ width:960, height:540, ink:"#27272a", accent:"#2563eb", seed:17 });
+const DEFAULTS = Object.freeze({width:960,height:540,ink:"#f8fafc",accent:"#fde047",seed:4242,roughness:1,bowing:0.8,strokeWidth:2,fillStyle:"hachure",hachureAngle:-36,hachureGap:7,fillWeight:0.85,animationSpeed:1});
 
 function svgElement(document, name, attrs = {}) {
   const node=document.createElementNS(SVG_NS,name);
@@ -10,23 +10,39 @@ function svgElement(document, name, attrs = {}) {
 }
 
 function roughNode(group, roughSvg, method, args, options) {
-  const node=roughSvg[method](...args,{seed:options.seed,roughness:1.05,strokeWidth:2.2,fill:"none",...options});
+  const node=roughSvg[method](...args,{seed:options.seed,roughness:options.roughness,bowing:options.bowing,strokeWidth:options.strokeWidth,fill:"none",fillStyle:options.fillStyle,hachureAngle:options.hachureAngle,hachureGap:options.hachureGap,fillWeight:options.fillWeight,...options});
   group.appendChild(node);
   return node;
 }
 
-function reveal(group, gsap, duration) {
+function reveal(group, gsap, duration, sequence = 0, settings = {}) {
   const paths=[...group.querySelectorAll("path")];
-  if(!gsap || paths.length===0) return null;
-  const timeline=gsap.timeline();
-  for(const path of paths){
+  const texts=[...group.querySelectorAll("text")];
+  if(!gsap) return null;
+  const reduced=Boolean(group.ownerDocument.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+  const speed=Math.max(0.1,Number(settings.animationSpeed)||1);
+  const stagger=reduced?0.006:0.018;
+  const pathDuration=item=>reduced?0.14:Math.min(0.34,Math.max(0.09,(item.length/650)/speed));
+  const measured=paths.map((node,index)=>{
     let length=0;
-    try{length=path.getTotalLength();}catch{continue;}
-    if(!Number.isFinite(length)||length<=0) continue;
-    path.style.strokeDasharray=`${length} ${length}`;
-    path.style.strokeDashoffset=String(length);
-    timeline.to(path,{strokeDashoffset:0,duration:Math.max(0.12,duration/Math.max(paths.length,1)),ease:"none"},0);
-  }
+    try{length=node.getTotalLength();}catch{}
+    return {node,index,length};
+  }).filter(item=>Number.isFinite(item.length)&&item.length>0);
+  const start=item=>Math.min(4.2,item.index*stagger);
+  const lastEnd=measured.reduce((end,item)=>Math.max(end,start(item)+pathDuration(item)),0);
+  const textStart=Math.max(0.12,lastEnd*0.58);
+  const textDuration=reduced?0.12:0.24/speed;
+  const timeline=gsap.timeline({delay:sequence*(reduced?0.04:0.28)});
+  measured.forEach(item=>{
+    item.node.style.strokeDasharray=`${item.length} ${item.length}`;
+    item.node.style.strokeDashoffset=String(item.length);
+    timeline.to(item.node,{strokeDashoffset:0,duration:pathDuration(item),ease:"none"},start(item));
+  });
+  texts.forEach((node,index)=>{
+    node.style.opacity="0";
+    timeline.to(node,{opacity:1,duration:textDuration,ease:"none"},textStart+index*0.035);
+  });
+  if(!measured.length&&!texts.length) return null;
   return timeline;
 }
 
@@ -80,10 +96,12 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
   const options={...DEFAULTS,...settings};
   const roughSvg=rough.svg(svg);
   const drawn=new Map();
+  let drawSequence=0;
 
   function clear(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     drawn.clear();
+    drawSequence=0;
   }
 
   function drawOperation(operation){
@@ -120,7 +138,7 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
       definition.draw(group,p,state);
     }
     drawn.set(name,{group,operation,definition,state,box,scale});
-    reveal(group,gsap,operation.options?.dureeTracé??1.1);
+    reveal(group,gsap,operation.options?.dureeTracé??1.1,drawSequence++,options);
     return group;
   }
 
