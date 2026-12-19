@@ -93,7 +93,7 @@ Le premier socle ESM est en place :
 - constructeurs d’opérations structurées `dw`, `da` et `gb` ;
 - tests natifs Node et contrôle du contrat des archétypes.
 
-Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md). Aucun dessin concret ni rendu Rough.js/GSAP n’est encore livré. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
+Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Aucun catalogue complet d'objets métier n’est encore livré. Un premier adaptateur Rough.js/GSAP dessine les personnages structurés et révèle les tracés SVG ; il reste à enrichir les objets, les compositions visuelles et les animations spécialisées. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
 
 ## Gabarits et personnages v0
 
