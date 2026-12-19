@@ -68,6 +68,8 @@
     function txt(value,x,y,size=14){const n=el("text",{x,y,fill:"#27272a","font-size":size,"font-family":"system-ui,sans-serif"});n.textContent=value;return n;}
     function fallback(){
       svg.replaceChildren();
+      const title=el("title",{id:"scene-title"});title.textContent="Découverte d’un poste informatique";
+      const desc=el("desc",{id:"scene-desc"});desc.textContent="Une personne montre un ordinateur, un clavier, une souris, un document et un dossier.";
       const g=el("g",{fill:"none",stroke:"#27272a","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
       el("path",{d:"M300 448H900M345 448L330 510M855 448L870 510"},g);
       el("rect",{x:465,y:190,width:260,height:175,rx:8,fill:"#fafafa"},g);
@@ -90,6 +92,8 @@
     document.querySelector("#focus").addEventListener("click",()=>{focused=!focused;if(renderer&&mode==="rough"){try{renderer.animate("clavier","animate-2");}catch(e){console.warn(e);}}else fallback();status.textContent=focused?"Clavier mis en évidence.":"Mise en évidence retirée.";update();});
     document.querySelector("#clear").addEventListener("click",()=>{if(renderer)renderer.clear();else svg.replaceChildren();status.textContent="Scène effacée.";});
     async function boot(){status.textContent="Chargement de Rough.js…";try{let rm;try{rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm");}catch(e){rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.esm.js");}api=await import("../src/index.js");let gsap=null;try{const gm=await import("https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm");gsap=gm.gsap||gm.default||null;}catch(e){console.warn("GSAP facultatif indisponible",e);}renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:rm.default||rm,gsap,width:960,height:540,seed:23});mode="rough";render();}catch(e){console.error("Initialisation ORIENT Draw",e);mode="fallback";fallback();status.textContent="Mode de secours : "+(e.message||"CDN indisponible");buttons.forEach(x=>x.disabled=false);update();}}
+    fallback();
+    status.textContent="Aperçu disponible · chargement du moteur Rough.js…";
     boot();
   </script>
 </body>
