@@ -108,7 +108,7 @@ Les anciens identifiants déjà publiés ne sont pas renommés afin de ne pas ca
 - Construction du registre : **73 définitions acceptées**.
 - Manifeste : **73 entrées**.
 - États parcourus : **210**.
-- Dessin de chaque état des 49 objets prioritaires, explicites et interface : **1 906 primitives générées**, aucune exception.
+- Dessin de chaque état des 49 objets prioritaires, explicites et interface : **2 242 primitives générées**, aucune exception.
 - Recherche : loupe, ampoule, mètre ruban et graphique en courbe résolus par alias.
 
 **À faire avant de qualifier la livraison de validée :** exécuter `npm test`, `npm run check`, puis ouvrir la galerie dans un navigateur et contrôler les dessins à différentes largeurs. Ces commandes n'ont pas été exécutées dans un environnement Node complet pendant cette session.

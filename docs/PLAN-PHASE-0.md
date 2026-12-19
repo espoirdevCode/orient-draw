@@ -7,7 +7,7 @@
 
 Construire dans `orient-draw` une bibliothèque autonome vérifiable : registre, contrat `dw/da/gb`, 18 archétypes × 4 capacités d’animation, gabarits, personnages, outils de génération/validation et démonstrateur. Les kits existants restent intacts.
 
-## État actualisé au 19-12-2026\n\nLe socle ESM, le registre, les 18 archétypes, les 24 gabarits, les personnages, le renderer Rough.js, les outils de contrôle, la galerie et 67 objets sont désormais présents. La synchronisation vers les kits, les animations spécialisées et la revue visuelle navigateur restent à réaliser. Les constats d'audit ci-dessous sont conservés comme photographie historique de l'état initial.\n\n## 2. Constats d’audit initial
+## État actualisé au 19-12-2026\n\nLe socle ESM, le registre, les 18 archétypes, les 24 gabarits, les personnages, le renderer Rough.js, les outils de contrôle, la galerie et 73 objets sont désormais présents. La synchronisation vers les kits, les animations spécialisées et la revue visuelle navigateur restent à réaliser. Les constats d'audit ci-dessous sont conservés comme photographie historique de l'état initial.\n\n## 2. Constats d’audit initial
 
 - Le dépôt contient uniquement `README.md` et quatre documents de spécification dans `docs/`.
 - Aucun `package.json`, module source, test, outil ou démonstrateur n’est présent.

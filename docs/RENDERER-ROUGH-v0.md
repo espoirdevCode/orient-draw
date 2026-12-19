@@ -48,13 +48,13 @@ L'intégration du respect de `prefers-reduced-motion`, la pause/reprise liée au
 
 ## Catalogue fondamental et démonstration
 
-Le catalogue contient 67 dessins : six objets fondamentaux, sept objets informatiques, onze composants spécialisés, trente-quatre objets transversaux prioritaires et neuf dessins explicitement demandés. `createFundamentalRegistry()` construit le registre complet prêt à transmettre au renderer. La galerie [galerie.html](../demo/galerie.html) expose les 54 objets des trois derniers lots et permet de changer d'état puis de rejouer le tracé.
+Le catalogue contient 73 dessins : six objets fondamentaux, sept objets informatiques, onze composants spécialisés, trente-quatre objets transversaux prioritaires, neuf dessins explicitement demandés et six objets d'interface TR07. `createFundamentalRegistry()` construit le registre complet prêt à transmettre au renderer. La galerie [galerie.html](../demo/galerie.html) expose les 54 objets des trois derniers lots et permet de changer d'état puis de rejouer le tracé.
 
 La page [`demo/dessins.html`](../demo/dessins.html) compose ces objets avec un personnage qui désigne l'ordinateur. Elle permet de rejouer le tracé, changer l'état de l'écran, animer le clavier et effacer la scène. Elle doit être servie depuis la racine du dépôt (par exemple avec `npx serve .`) afin que les imports ESM locaux fonctionnent.
 
 ## Limites v0
 
-- Le catalogue compte 67 objets sur les 623 du référentiel ; la couverture métier complète reste à construire.
+- Le catalogue compte 73 objets sur les 623 du référentiel ; la couverture métier complète reste à construire.
 - Les connecteurs automatiques ne couvrent que les relations nommées et quelques gabarits séquentiels, cycliques et hiérarchiques.
 - Les variantes visuelles des 24 gabarits (fonds, séparateurs, tableaux, pyramides, balance, carte, interface, etc.) restent à compléter.
 - Les poses ont une géométrie de base ; les expressions, les gestes fins, les accessoires métier et les postures assises nécessitent encore une revue visuelle.

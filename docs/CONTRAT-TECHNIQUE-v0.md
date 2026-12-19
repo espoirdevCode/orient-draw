@@ -46,7 +46,7 @@ Ces fonctions produisent des opérations structurées ; elles ne dessinent et n'
 
 ## Limites connues
 
-- Le registre contient maintenant 67 objets répartis en six objets fondamentaux, sept objets informatiques, onze composants spécialisés, trente-quatre objets transversaux prioritaires et neuf dessins explicitement demandés.
+- Le registre contient maintenant 73 objets répartis en six objets fondamentaux, sept objets informatiques, onze composants spécialisés, trente-quatre objets transversaux prioritaires, neuf dessins explicitement demandés et six objets d'interface TR07.
 - L'adaptateur Rough.js révèle les tracés SVG via GSAP ; les animations spécialisées par objet et par archétype restent à implémenter.
 - Les 24 gabarits et personnages structurés sont disponibles en v0 ; leurs compositions visuelles complètes et adaptatives restent à implémenter.
 - La validation des personnages, des parties, des collisions d'alias et des zones de scène sera renforcée avant la livraison du catalogue.
