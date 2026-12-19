@@ -42,8 +42,8 @@ function appendRough(group, roughSvg, shape, args, options) {
   return node;
 }
 
-function appendLine(group, roughSvg, a, b, options = {}) {
-  return appendRough(group, roughSvg, "line", [a.x1,a.y1,a.x2,a.y2], options);
+function appendLine(group, roughSvg, segment, options = {}) {
+  return appendRough(group, roughSvg, "line", [segment.x1,segment.y1,segment.x2,segment.y2], options);
 }
 
 export function drawCharacter({ group, roughSvg, document, character, x, y, scale = 1, seed = 7, ink = "#27272a" }) {
@@ -51,11 +51,12 @@ export function drawCharacter({ group, roughSvg, document, character, x, y, scal
   const geometry = characterGeometry(x, y, character.pose, scale);
   const common = { seed, stroke: ink, fill: "none", strokeWidth: 2.2 };
   const head = appendRough(group, roughSvg, "circle", [geometry.head.x,geometry.head.y,geometry.head.radius*2], common);
-  appendLine(group, roughSvg, geometry.neck, geometry.body, common);
-  appendLine(group, roughSvg, geometry.body, geometry.leftArm, common);
-  appendLine(group, roughSvg, geometry.body, geometry.rightArm, common);
-  appendLine(group, roughSvg, geometry.body, geometry.leftLeg, common);
-  appendLine(group, roughSvg, geometry.body, geometry.rightLeg, common);
+  appendLine(group, roughSvg, geometry.neck, common);
+  appendLine(group, roughSvg, geometry.body, common);
+  appendLine(group, roughSvg, geometry.leftArm, common);
+  appendLine(group, roughSvg, geometry.rightArm, common);
+  appendLine(group, roughSvg, geometry.leftLeg, common);
+  appendLine(group, roughSvg, geometry.rightLeg, common);
 
   const outfit = OUTFIT_MARKS[character.tenue];
   if (outfit === "casque") {
