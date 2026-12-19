@@ -48,5 +48,14 @@ Ces fonctions produisent des opérations structurées ; elles ne dessinent et n'
 
 - Aucun objet concret n'est encore enregistré.
 - Aucun rendu Rough.js, tracé progressif `rev()` ou timeline GSAP n'est livré.
-- Les gabarits ne sont pas encore définis ni développés en opérations.
+- Les gabarits et personnages structurés sont disponibles en v0 ; les primitives visuelles spécifiques restent à implémenter.
 - La validation des personnages, des parties, des collisions d'alias et des zones de scène sera renforcée avant la livraison du catalogue.
+
+
+## Gabarits et personnages v0
+
+Les 24 gabarits du besoin sont enregistrés dans `src/templates/index.js`. `expandTemplate` valide le nombre d'éléments, attribue des ancres et produit des opérations `dw` nommées. Les relations sont des métadonnées structurées destinées au renderer.
+
+`createCharacter` impose une pose, une tenue et une cible. `expandCharacterTemplate` exige que la cible soit un objet effectivement placé dans la scène et vérifie la cohérence entre les deux références.
+
+Voir [GABARITS-PERSONNAGES-v0.md](GABARITS-PERSONNAGES-v0.md). Les connecteurs, flèches, bulles, décors, calcul anti-chevauchement et rendu Rough.js restent à livrer.
