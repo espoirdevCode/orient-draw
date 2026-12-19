@@ -5,7 +5,7 @@
 ## Runtime
 
 - JavaScript ESM natif, Node.js 20+ pour les outils et tests.
-- Le registre est pur : il ne dépend ni du DOM, ni de Node, ni de Supabase, ni du moteur de leçon.
+- Le registre est pur : il ne dépend ni du DOM, ni de Node, ni de Supabase, ni du moteur de leçon. Le renderer navigateur est une couche séparée.
 - Les fonctions de dessin restent des fonctions de définition ; l'adaptateur Rough.js sera une couche séparée.
 
 ## Définition d'un objet
@@ -31,7 +31,7 @@ Champs obligatoires : `cat`, `titre`, `aliases`, `archetype`, `quand`, `jamais-q
 
 - `dw(id, x, y, options)` construit une demande de dessin.
 - `da(nom, animation, options)` cible un objet nommé déjà dessiné. La résolution réelle de ce nom appartient au runtime moteur.
-- `gb(id, params)` construit une demande de gabarit. Son expansion en primitives sera livrée avec le registre de gabarits.
+- `gb(id, params)` construit une demande de gabarit. `expandTemplate` déplie cette demande en placements `dw` et métadonnées de composition.
 
 Ces fonctions produisent des opérations structurées ; elles ne dessinent et n'animent rien à elles seules.
 
