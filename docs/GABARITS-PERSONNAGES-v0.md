@@ -55,6 +55,6 @@ Le gabarit `personnage-en-action` impose également un objet cible placé dans l
 ## Limites de ce lot
 
 - Les coordonnées sont des ancres initiales ; le calcul anti-chevauchement, les boîtes finales et le placement adaptatif mobile restent à implémenter.
-- Les connecteurs, flèches, bulles, titres et formes de fond ne sont pas encore rendus.
+- Le renderer trace les connecteurs de relations et les bulles des personnages ; les flèches, titres, séparateurs et formes de fond propres à chaque gabarit restent à compléter.
 - Les gabarits sont des contrats de composition, pas encore des illustrations Rough.js.
 - Aucun kit SKILL, moteur de cours ou base de données n'est modifié.

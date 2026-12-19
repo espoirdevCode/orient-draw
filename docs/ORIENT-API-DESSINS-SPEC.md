@@ -1,6 +1,6 @@
 # ORIENT · Spécification de la bibliothèque de dessins (API `dw`)
 
-**Statut** : conception. Rien n'est codé. Ce document remplace et complète `BRIEF-BIBLIOTHEQUE-DESSINS.md` (dont le prompt reste valable pour la construction ; les points ajoutés ici sont signalés « **nouveau** »).
+**Statut** : spécification de référence initiale ; une première implémentation ESM est publiée dans `src/`. Le registre contient 67 objets, 18 archétypes et 24 gabarits. Les animations spécialisées, la génération automatique du catalogue et la synchronisation des kits restent à compléter. Ce document remplace et complète `BRIEF-BIBLIOTHEQUE-DESSINS.md` (dont le prompt reste valable pour la construction ; les points ajoutés ici sont signalés « **nouveau** »).
 **Compagnons** : `BESOINS-DESSINS.md` (les 623 objets, leurs états et leurs modules) et `ORIENT-PLAN-MAITRE-v2.md` (les règles de rédaction des leçons, qui s'appuient sur cette bibliothèque).
 
 ---

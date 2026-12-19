@@ -12,7 +12,7 @@
 
 Champs obligatoires : `cat`, `titre`, `aliases`, `archetype`, `quand`, `jamais-quand`, `box`, `etats`, `defaut`, `draw`.
 
-- Identifiant complet en minuscules, NFC, mots séparés par des tirets.
+- Identifiant complet en minuscules, NFC, mots séparés par des tirets ; apostrophes internes françaises acceptées (ex. `ampoule-d'idée`).
 - `box` est un objet indexé par état ; chaque valeur est `[largeur, hauteur]`, deux nombres strictement positifs.
 - Chaque état doit avoir exactement une boîte ; les états inconnus sont rejetés.
 - `draw(g, p, etat)` est obligatoire.
@@ -46,9 +46,9 @@ Ces fonctions produisent des opérations structurées ; elles ne dessinent et n'
 
 ## Limites connues
 
-- Aucun objet concret n'est encore enregistré.
-- Un premier adaptateur Rough.js révèle les tracés SVG via GSAP ; les animations spécialisées par archétype restent à implémenter.
-- Les gabarits et personnages structurés sont disponibles en v0 ; les primitives visuelles spécifiques restent à implémenter.
+- Le registre contient maintenant 67 objets répartis en six objets fondamentaux, sept objets informatiques, onze composants spécialisés, trente-quatre objets transversaux prioritaires et neuf dessins explicitement demandés.
+- L'adaptateur Rough.js révèle les tracés SVG via GSAP ; les animations spécialisées par objet et par archétype restent à implémenter.
+- Les 24 gabarits et personnages structurés sont disponibles en v0 ; leurs compositions visuelles complètes et adaptatives restent à implémenter.
 - La validation des personnages, des parties, des collisions d'alias et des zones de scène sera renforcée avant la livraison du catalogue.
 
 
