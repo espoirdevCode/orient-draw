@@ -21,7 +21,7 @@ function E(p, x, y, w, h, style) {
   p.O("ellipse", p.x+x*p.s, p.y+y*p.s, w*p.s, h*p.s, style);
 }
 function P(p, points, style) {
-  p.O("polygon", [points.map(([x,y])=>[p.x+x*p.s,p.y+y*p.s])], style);
+  p.O("polygon", points.map(([x,y])=>[p.x+x*p.s,p.y+y*p.s]), style);
 }
 function T(p, value, x, y, size=10) {
   p.T(value,p.x+x*p.s,p.y+y*p.s,{"font-size":size*p.s,"text-anchor":"middle","font-family":"sans-serif","font-weight":"600"});
