@@ -30,3 +30,18 @@ test("recherche : les alias français retrouvent les dessins", () => {
   assert.equal(registry.search("portable computer").length, 0);
   assert.equal(registry.search("feuille").at(0).id, "document-papier");
 });
+
+test("dessin : chaque objet émet des primitives avec son état par défaut", () => {
+  const calls = [];
+  const p = {
+    x: 200, y: 160, s: 1, c: "#27272a", seed: 23,
+    O: (method, ...args) => calls.push({ method, args }),
+    T: (value, x, y) => calls.push({ method: "text", value, x, y }),
+    E: (x, y, width, height) => calls.push({ method: "ellipse", x, y, width, height })
+  };
+  for (const [id, definition] of FUNDAMENTAL_OBJECTS) {
+    const before = calls.length;
+    definition.draw({}, p, definition.defaut);
+    assert.ok(calls.length > before, id + " doit produire au moins une primitive");
+  }
+});
