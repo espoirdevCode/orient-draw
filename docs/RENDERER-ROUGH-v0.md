@@ -8,7 +8,7 @@ Le registre et les gabarits restent indépendants du navigateur. Le renderer est
 - le module Rough.js ;
 - GSAP (facultatif pour le tracé progressif et les animations).
 
-Aucune dépendance n'est chargée implicitement et aucun accès à Supabase ou au moteur SKILL n'est effectué.
+Aucune dépendance n'est chargée implicitement par la bibliothèque ; la page de démonstration importe Rough.js et GSAP depuis jsDelivr. Aucun accès à Supabase ou au moteur SKILL n'est effectué.
 
 ## Initialisation
 
@@ -46,9 +46,15 @@ Le reveal anime `strokeDashoffset` des chemins générés par Rough.js. Si GSAP 
 
 L'intégration du respect de `prefers-reduced-motion`, la pause/reprise liée au moteur de leçon, le plafonnement de deux boucles simultanées et le nettoyage des timelines au changement de beat restent à connecter au runtime consommateur.
 
+## Catalogue fondamental et démonstration
+
+Le premier catalogue comprend six dessins : ordinateur de bureau (états allumé/éteint), clavier, souris, document papier, dossier et bureau. `createFundamentalRegistry()` construit un registre prêt à transmettre au renderer.
+
+La page [`demo/dessins.html`](../demo/dessins.html) compose ces objets avec un personnage qui désigne l'ordinateur. Elle permet de rejouer le tracé, changer l'état de l'écran, animer le clavier et effacer la scène. Elle doit être servie depuis la racine du dépôt (par exemple avec `npx serve .`) afin que les imports ESM locaux fonctionnent.
+
 ## Limites v0
 
-- Aucun catalogue d'objets concrets n'est encore enregistré : le renderer ne peut afficher que les définitions réellement fournies par le registre, plus les personnages structurés.
+- Le catalogue reste un socle de six objets, pas encore une couverture complète des besoins métier.
 - Les connecteurs automatiques ne couvrent que les relations nommées et quelques gabarits séquentiels, cycliques et hiérarchiques.
 - Les variantes visuelles des 24 gabarits (fonds, séparateurs, tableaux, pyramides, balance, carte, interface, etc.) restent à compléter.
 - Les poses ont une géométrie de base ; l'assise détaillée, les mains, les gestes fins et les accessoires métier nécessitent une itération de revue visuelle.
