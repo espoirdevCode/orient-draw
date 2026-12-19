@@ -1,54 +1,110 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0f12">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f4f5">
 <title>ORIENT Draw — Bibliothèque informatique</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0c0f12;color:#f8fafc}
-*{box-sizing:border-box}body{margin:0;background:#0c0f12}main{width:min(1120px,100%);margin:auto;padding:24px 18px 36px}
-header{margin-bottom:18px}.eyebrow{color:#94a3b8;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-h1{font-size:clamp(24px,4vw,36px);margin:8px 0;color:#f8fafc;letter-spacing:-.04em}
-p{color:#cbd5e1;line-height:1.55;max-width:680px}.stage{border:7px solid #5b4632;border-radius:12px;overflow:hidden;background:#0c0f12}
-svg{display:block;width:100%;height:auto;background:#0c0f12}
-.status{padding:12px 14px;border-top:1px solid #334155;background:#111820;color:#cbd5e1;font-size:13px}
-a{color:#fde047;text-decoration:none}a:focus-visible{outline:2px solid #38bdf8;outline-offset:4px}
-footer{margin-top:14px;color:#94a3b8;font-size:13px}
-@media(max-width:600px){main{padding:18px 10px 28px}.stage{border-width:4px}}
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18181b;background:#f4f4f5}
+*{box-sizing:border-box}body{margin:0}main{width:min(1240px,100%);margin:auto;padding:28px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#52525b}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;margin:8px 0;color:#18181b}
+.intro{max-width:650px;color:#52525b;line-height:1.55;margin:0}
+.count{border:1px solid #d4d4d8;border-radius:9px;padding:9px 12px;color:#3f3f46;font-size:12px;white-space:nowrap}
+#status{padding:12px 14px;border:1px solid #d4d4d8;border-radius:9px;background:#fff;color:#52525b;font-size:13px;margin-bottom:16px}
+#status[data-state=error]{border-color:#fca5a5;color:#991b1b}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{min-width:0;border:1px solid #d4d4d8;border-radius:12px;background:#fff;overflow:hidden}
+.canvas{height:205px;background:#fafafa;border-bottom:1px solid #e4e4e7}
+svg{display:block;width:100%;height:100%}
+.info{padding:13px 14px 14px}
+.info h2{font-size:15px;margin:0 0 4px;letter-spacing:-.02em}
+.info p{font-size:12px;line-height:1.45;color:#71717a;min-height:34px;margin:0 0 12px}
+.controls{display:flex;align-items:center;gap:8px}
+select,button{min-height:42px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#27272a;padding:0 10px;font:600 12px inherit}
+select{flex:1;min-width:0}
+button{cursor:pointer;padding:0 13px}
+button:hover,select:hover{border-color:#71717a}
+button:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+button:disabled,select:disabled{opacity:.5;cursor:wait}
+footer{margin-top:18px;color:#71717a;font-size:12px;line-height:1.5}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{padding:20px 12px 32px}header{display:block}.count{display:inline-block;margin-top:12px}.grid{grid-template-columns:1fr}.canvas{height:220px}.info p{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body><main>
-<header><div class="eyebrow">ORIENT Draw · Galerie de référence</div>
-<h1>Les objets de l’informatique</h1>
-<p>Une bibliothèque d’illustrations pédagogiques dessinées avec Rough.js. Chaque objet possède ses propres détails, sa silhouette et ses annotations.</p>
-</header>
-<section class="stage" aria-label="Galerie des illustrations informatiques">
-<svg id="scene" viewBox="0 0 960 610" role="img" aria-labelledby="title desc"><title id="title">Bibliothèque d'objets informatiques</title><desc id="desc">Ordinateur portable, processeur, mémoire vive, disque de stockage, smartphone, imprimante et clé USB dessinés à la craie.</desc></svg>
-<div class="status" id="status" role="status" aria-live="polite">Chargement du moteur de dessin…</div>
-</section>
-<footer><a href="./dessins.html">Retour à la démonstration principale</a></footer>
+<body>
+<main>
+<header><div><div class="eyebrow">ORIENT Draw · Bibliothèque de référence</div><h1>Les composants informatiques</h1><p class="intro">Des dessins pédagogiques réutilisables. Chaque objet possède sa silhouette, ses détails utiles et, lorsque cela a un sens, plusieurs états visuels.</p></div><div class="count" id="count">Catalogue en préparation</div></header>
+<div id="status" role="status" aria-live="polite">Chargement du moteur de dessin…</div>
+<section class="grid" id="gallery" aria-label="Objets informatiques"></section>
+<footer>Les tracés sont générés localement à partir des définitions ORIENT Draw. Les animations respectent le réglage de réduction des mouvements du navigateur.</footer>
 </main>
 <script type="module">
-const svg=document.querySelector("#scene"),status=document.querySelector("#status");
-const NS="http://www.w3.org/2000/svg";
+const gallery=document.querySelector("#gallery"),status=document.querySelector("#status"),count=document.querySelector("#count");
+const descriptions={
+"ecran":"Affiche les informations produites par l’ordinateur.",
+"unite-centrale":"Contient les composants qui exécutent les traitements.",
+"routeur-wifi":"Distribue la connexion aux appareils du réseau.",
+"cable-ethernet":"Relie deux équipements par une connexion filaire.",
+"serveur-informatique":"Fournit des données et des services aux clients.",
+"carte-mere":"Relie le processeur, la mémoire et les composants.",
+"disque-ssd":"Conserve les données sans pièces mécaniques mobiles.",
+"base-de-donnees":"Organise les données en structures consultables.",
+"navigateur-web":"Permet d’ouvrir et de consulter des pages web.",
+"editeur-de-code":"Environnement de lecture et d’écriture du code source.",
+"corbeille-informatique":"Accueille temporairement les fichiers supprimés."
+};
+function makeCard(api,rough,gsap,registry,id){
+ const definition=registry.get(id),card=document.createElement("article");
+ card.className="card";
+ const canvas=document.createElement("div");canvas.className="canvas";
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 240 205");svg.setAttribute("role","img");
+ svg.setAttribute("aria-label",definition.titre);
+ canvas.append(svg);
+ const info=document.createElement("div");info.className="info";
+ const heading=document.createElement("h2");heading.textContent=definition.titre;
+ const desc=document.createElement("p");desc.textContent=descriptions[id]||definition.quand;
+ const controls=document.createElement("div");controls.className="controls";
+ let state=definition.defaut;
+ let renderer=api.createRoughRenderer({svg,registry,rough,gsap,width:240,height:205,seed:2400+id.length,ink:"#27272a",accent:"#2563eb",roughness:1,bowing:.75,strokeWidth:1.8,animationSpeed:1.15});
+ function draw(){
+   renderer.clear();
+   renderer.drawOperation(api.dw(id,120,86,{nom:id,etat:state,s:.76,seed:2400+id.length}));
+ }
+ if(definition.etats.length>1){
+   const select=document.createElement("select");select.setAttribute("aria-label","État visuel : "+definition.titre);
+   for(const value of definition.etats){const option=document.createElement("option");option.value=value;option.textContent=value.replaceAll("-"," ");select.append(option);}
+   select.value=state;select.addEventListener("change",()=>{state=select.value;draw();});controls.append(select);
+ }else{
+   const fixed=document.createElement("span");fixed.textContent="État : "+state.replaceAll("-"," ");fixed.style.cssText="flex:1;color:#71717a;font-size:12px";controls.append(fixed);
+ }
+ const replay=document.createElement("button");replay.type="button";replay.textContent="Redessiner";replay.setAttribute("aria-label","Redessiner "+definition.titre);replay.addEventListener("click",draw);controls.append(replay);
+ info.append(heading,desc,controls);card.append(canvas,info);draw();return card;
+}
 async function boot(){
  try{
-  const [rm,api,gm]=await Promise.all([
-   import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm"),
-   import("../src/index.js"),
-   import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm").catch(()=>null)
-  ]);
-  const gsap=gm?.gsap||gm?.default||null;
-  const renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:rm.default||rm,gsap,width:960,height:610,seed:1812,ink:"#f8fafc",accent:"#fde047",roughness:1.1,bowing:.9,strokeWidth:2.1,fillStyle:"hachure",hachureAngle:-36,hachureGap:5,fillWeight:.8});
-  const items=[
-   ["ordinateur-portable",180,190,.78],["processeur",480,190,1.05],["memoire-vive",780,190,.95],
-   ["disque-de-stockage",180,430,.95],["smartphone",480,430,.8],["imprimante",780,430,.82],["cle-usb",480,550,1]
-  ];
-  const operations=items.map(([id,x,y,s],i)=>api.dw(id,x,y,{nom:id,s,seed:1812+i}));
-  renderer.renderExpanded({op:"gb-expanded",id:"galerie-informatique",operations,composition:{titre:"COMPRENDRE LES ÉLÉMENTS D'UN ORDINATEUR",relations:[]}});
-  status.textContent=gsap?"7 illustrations détaillées · Rough.js + GSAP":"7 illustrations détaillées · Rough.js (animation statique)";
- }catch(error){console.error(error);status.textContent="Impossible de charger les illustrations : "+(error.message||"erreur");}
+   const [roughModule,apiModule,gsapModule]=await Promise.all([
+     import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm"),
+     import("../src/index.js"),
+     import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm").catch(()=>null)
+   ]);
+   const api=apiModule,rough=roughModule.default||roughModule,gsap=gsapModule?.gsap||gsapModule?.default||null;
+   const registry=api.createFundamentalRegistry();
+   const objects=api.SYSTEMES_RESEAU_OBJECTS.map(([id])=>id);
+   for(const id of objects)gallery.append(makeCard(api,rough,gsap,registry,id));
+   count.textContent=objects.length+" objets spécialisés";
+   status.textContent=gsap?"Bibliothèque chargée · tracé progressif actif.":"Bibliothèque chargée · mode dessin statique (GSAP indisponible).";
+ }catch(error){
+   console.error("ORIENT Draw",error);status.dataset.state="error";
+   status.textContent="Impossible de charger la bibliothèque : "+(error?.message||"erreur inconnue")+". Vérifie la connexion au CDN Rough.js.";
+   count.textContent="Chargement interrompu";
+ }
 }
 boot();
 </script>
-</body></html>
+</body>
+</html>
