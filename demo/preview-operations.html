@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>ORIENT Draw — Aperçu du moteur d'opérations</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#090d13;color:#f8fafc}
+*{box-sizing:border-box}body{margin:0}main{width:min(1120px,100%);margin:auto;padding:28px 18px 44px}
+.eyebrow{color:#94a3b8;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;margin:9px 0}
+p{color:#cbd5e1;line-height:1.6;max-width:760px}
+.stage{margin-top:22px;border:1px solid #475569;border-radius:14px;overflow:hidden;background:#111827}
+svg{display:block;width:100%;height:auto;min-height:300px;background:#111827}
+.controls{display:flex;gap:9px;flex-wrap:wrap;padding:14px;border-top:1px solid #334155}
+button{border:1px solid #475569;border-radius:9px;padding:10px 14px;background:#1f2937;color:#f8fafc;font-weight:650;cursor:pointer}
+button.primary{background:#fde047;border-color:#fde047;color:#111827}
+button:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+#status{align-self:center;color:#94a3b8;font-size:13px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+article{border:1px solid #334155;background:#111827;border-radius:10px;padding:14px}
+article strong{display:block;margin-bottom:5px;color:#fde047;font-size:13px}
+article span{color:#cbd5e1;font-size:12px;line-height:1.5}
+footer{margin-top:20px;font-size:13px;color:#94a3b8}a{color:#fde047}
+@media(max-width:650px){main{padding:20px 12px 32px}.grid{grid-template-columns:1fr}#status{width:100%;margin:4px 0 0}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">ORIENT Draw · Preview GitHub Pages</div>
+<h1>Entrée, traitement, sortie</h1>
+<p>Cette démonstration vérifie l'expansion d'un gabarit <code>gb</code>, le dessin Rough.js des objets <code>dw</code>, les relations entre objets et l'exécution d'une animation <code>da</code> après le tracé.</p>
+<section class="stage" aria-label="Scène pédagogique">
+<svg id="scene" viewBox="0 0 960 500" role="img" aria-label="Document, processeur et ordinateur illustrant un processus informatique"></svg>
+<div class="controls">
+<button class="primary" id="replay">Rejouer la scène</button>
+<button id="animate">Animer le traitement</button>
+<button id="clear">Effacer</button>
+<span id="status" role="status" aria-live="polite">Chargement…</span>
+</div></section>
+<section class="grid" aria-label="Opérations présentées">
+<article><strong>gb · Gabarit</strong><span>Développe un processus en trois étapes vers des opérations dessinables.</span></article>
+<article><strong>dw · Dessin</strong><span>Chaque objet conserve sa silhouette, ses détails et son rendu Rough.js.</span></article>
+<article><strong>da · Animation</strong><span>Déclenche une animation sur un objet nommé après la révélation du dessin.</span></article>
+</section>
+<footer>Prototype expérimental · <a href="./dessins.html">Démonstration principale</a> · <a href="./galerie.html">Galerie des objets</a></footer>
+</main>
+<script type="module">
+const svg=document.querySelector("#scene"),status=document.querySelector("#status");
+let renderer,api,gsap;
+async function boot(){
+ try{
+  const [roughModule,apiModule,gsapModule]=await Promise.all([
+   import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm"),
+   import("../src/index.js"),
+   import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm").catch(()=>null)
+  ]);
+  api=apiModule;gsap=gsapModule?.gsap||gsapModule?.default||null;
+  renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:roughModule.default||roughModule,gsap,width:960,height:500,seed:20261219,ink:"#f8fafc",accent:"#fde047",roughness:1.1,bowing:.9,strokeWidth:2.2,fillStyle:"hachure",hachureAngle:-36,hachureGap:6,fillWeight:.85});
+  render();
+ }catch(error){console.error(error);status.textContent="Erreur de chargement : "+error.message;}
+}
+function operations(){
+ return [
+  api.gb("processus-en-trois-temps",{
+   items:[
+    {id:"document-papier",nom:"entrée"},
+    {id:"processeur",nom:"traitement"},
+    {id:"ordinateur-de-bureau",nom:"sortie"}
+   ],
+   relations:[
+    {type:"flux",source:"entrée",cible:"traitement"},
+    {type:"flux",source:"traitement",cible:"sortie"}
+   ],
+   titre:"L'ORDINATEUR REÇOIT, TRAITE ET RESTITUE L'INFORMATION"
+  }),
+  api.da("traitement","animate-3")
+ ];
+}
+function render(){
+ try{
+  renderer.renderExpanded({op:"gb-expanded",id:"processus-en-trois-temps",operations:operations(),composition:{titre:"L'ORDINATEUR REÇOIT, TRAITE ET RESTITUE L'INFORMATION",relations:[]}});
+  status.textContent=gsap?"Scène chargée · Rough.js + GSAP":"Scène chargée · animation GSAP indisponible";
+ }catch(error){console.error(error);status.textContent="Erreur de rendu : "+error.message;}
+}
+document.querySelector("#replay").addEventListener("click",render);
+document.querySelector("#animate").addEventListener("click",()=>{try{renderer.animate("traitement","animate-3");status.textContent="Animation du processeur déclenchée";}catch(error){status.textContent=error.message;}});
+document.querySelector("#clear").addEventListener("click",()=>{renderer?.clear();status.textContent="Scène effacée";});
+boot();
+</script></body></html>
