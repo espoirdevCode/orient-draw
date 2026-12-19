@@ -24,7 +24,7 @@ export const PRIORITY_OBJECTS=Object.freeze([
  if(s==="assise"){L(p,-12,12,18,12,{strokeWidth:4});L(p,-12,12,-12,34,{strokeWidth:4});person(p,-5,0,.8,"debout");L(p,-5,18,24,18,{strokeWidth:4});}
  else if(s==="marche"){person(p,-2,0,1,"pointe");L(p,p.x-4*p.s,p.y+23*p.s,p.x-24*p.s,p.y+39*p.s,{strokeWidth:4});L(p,p.x+4*p.s,p.y+23*p.s,p.x+22*p.s,p.y+34*p.s,{strokeWidth:4});}
  else person(p,0,0,1,s==="réfléchit"?"debout":s);
- T(p,s.toUpperCase(),0,76,8,{fill:slate});
+ T(p,"PERSONNE",0,76,8,{fill:slate});
 },{aliases:["person","humain","apprenant","professionnel"],mots:["individu","personnage","utilisateur"]})],
 ["bulle-de-parole",def("Bulle de parole","communication","symbole",["vide","parole","question","alerte"],[170,125],"Afficher les mots prononcés ou une question attribuée à un personnage.",(g,p,s)=>{
  E(p,0,-7,142,66,{fill:"#fff",fillStyle:"solid",stroke:blue,strokeWidth:2.4});P(p,[[-42,19],[-58,39],[-23,25]],{fill:"#fff",fillStyle:"solid",stroke:blue});if(s==="parole")T(p,"Bonjour !",0,0,13);if(s==="question")T(p,"Pourquoi ?",0,0,13);if(s==="alerte"){T(p,"Attention !",0,0,12,{fill:red});L(p,0,-25,0,-17,{stroke:red,strokeWidth:3});E(p,-1,-31,3,3,{fill:red,fillStyle:"solid",stroke:red});}
