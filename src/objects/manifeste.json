@@ -1,0 +1,2566 @@
+[
+  {
+    "id": "ampoule-d'idée",
+    "cat": "symboles",
+    "titre": "Ampoule d'idée",
+    "aliases": [
+      "ampoule",
+      "light bulb",
+      "idea"
+    ],
+    "archetype": "astre-météo",
+    "mots": [
+      "créativité",
+      "solution",
+      "inspiration"
+    ],
+    "quand": "Faire comprendre une idée, une découverte ou une solution qui apparaît.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "éteinte",
+      "allumée",
+      "idée"
+    ],
+    "defaut": "éteinte",
+    "box": {
+      "éteinte": [
+        140,
+        165
+      ],
+      "allumée": [
+        140,
+        165
+      ],
+      "idée": [
+        140,
+        165
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "balance-de-décision",
+    "cat": "décision",
+    "titre": "Balance de décision",
+    "aliases": [
+      "decision balance",
+      "avantages inconvénients"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "choix",
+      "argument",
+      "comparaison"
+    ],
+    "quand": "Comparer visuellement les arguments favorables et défavorables à une décision.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "pour",
+      "contre"
+    ],
+    "defaut": "pour",
+    "box": {
+      "pour": [
+        160,
+        145
+      ],
+      "contre": [
+        160,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "balance-de-justice",
+    "cat": "justice",
+    "titre": "Balance de justice",
+    "aliases": [
+      "justice scales",
+      "balance judiciaire"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "équité",
+      "impartialité",
+      "droit"
+    ],
+    "quand": "Symboliser l'équité, l'impartialité et l'équilibre entre deux parties.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "équilibre",
+      "penche-gauche",
+      "penche-droite"
+    ],
+    "defaut": "équilibre",
+    "box": {
+      "équilibre": [
+        170,
+        170
+      ],
+      "penche-gauche": [
+        170,
+        170
+      ],
+      "penche-droite": [
+        170,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "base-de-donnees",
+    "cat": "informatique",
+    "titre": "Base de données",
+    "aliases": [
+      "database",
+      "BDD",
+      "données structurées"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "tables",
+      "enregistrements",
+      "requête"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "vide",
+      "remplie"
+    ],
+    "defaut": "remplie",
+    "box": {
+      "vide": [
+        150,
+        150
+      ],
+      "remplie": [
+        150,
+        150
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "bâtiment",
+    "cat": "construction",
+    "titre": "Bâtiment",
+    "aliases": [
+      "construction",
+      "immeuble",
+      "building"
+    ],
+    "archetype": "structure",
+    "mots": [
+      "chantier",
+      "fondation",
+      "maison",
+      "architecture"
+    ],
+    "quand": "Montrer les étapes principales de construction d'un bâtiment, du terrain à l'ouvrage terminé.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "terrain-vide",
+      "fondations",
+      "murs",
+      "toit",
+      "fini"
+    ],
+    "defaut": "terrain-vide",
+    "box": {
+      "terrain-vide": [
+        200,
+        205
+      ],
+      "fondations": [
+        200,
+        205
+      ],
+      "murs": [
+        200,
+        205
+      ],
+      "toit": [
+        200,
+        205
+      ],
+      "fini": [
+        200,
+        205
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "budget",
+    "cat": "gestion financière",
+    "titre": "Budget",
+    "aliases": [
+      "budget prévisionnel",
+      "budgeting"
+    ],
+    "archetype": "document",
+    "mots": [
+      "recettes",
+      "dépenses",
+      "argent",
+      "prévision"
+    ],
+    "quand": "Organiser des recettes et des dépenses et repérer un déficit.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "vide",
+      "recettes",
+      "dépenses",
+      "déficit"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        150,
+        190
+      ],
+      "recettes": [
+        150,
+        190
+      ],
+      "dépenses": [
+        150,
+        190
+      ],
+      "déficit": [
+        150,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "bulle-de-parole",
+    "cat": "communication",
+    "titre": "Bulle de parole",
+    "aliases": [
+      "dialogue",
+      "speech bubble",
+      "parole"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "dialogue",
+      "conversation",
+      "question"
+    ],
+    "quand": "Afficher les mots prononcés ou une question attribuée à un personnage.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "vide",
+      "texte",
+      "réponse",
+      "parole",
+      "question",
+      "alerte"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        170,
+        125
+      ],
+      "texte": [
+        170,
+        125
+      ],
+      "réponse": [
+        170,
+        125
+      ],
+      "parole": [
+        170,
+        125
+      ],
+      "question": [
+        170,
+        125
+      ],
+      "alerte": [
+        170,
+        125
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "bureau",
+    "cat": "mobilier",
+    "titre": "Bureau de travail",
+    "aliases": [
+      "table de travail",
+      "plan de travail"
+    ],
+    "archetype": "structure",
+    "mots": [
+      "bases de l'informatique",
+      "ordinateur",
+      "apprentissage"
+    ],
+    "quand": "Illustrer une notion informatique dans une scène pédagogique.",
+    "jamais-quand": "Ne pas remplacer un schéma technique détaillé ou une photographie réaliste.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        330,
+        100
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "cable-ethernet",
+    "cat": "informatique",
+    "titre": "Câble Ethernet",
+    "aliases": [
+      "câble réseau",
+      "RJ45",
+      "câble internet"
+    ],
+    "archetype": "flux",
+    "mots": [
+      "connexion filaire",
+      "prise RJ45"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "branché",
+      "débranché"
+    ],
+    "defaut": "branché",
+    "box": {
+      "branché": [
+        190,
+        105
+      ],
+      "débranché": [
+        190,
+        105
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "cadenas",
+    "cat": "sécurité numérique",
+    "titre": "Cadenas",
+    "aliases": [
+      "lock",
+      "serrure",
+      "cadenas de sécurité"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "protection",
+      "accès",
+      "mot de passe"
+    ],
+    "quand": "Illustrer le verrouillage, la protection ou une tentative de forçage.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "ouvert",
+      "fermé",
+      "forcé"
+    ],
+    "defaut": "ouvert",
+    "box": {
+      "ouvert": [
+        120,
+        160
+      ],
+      "fermé": [
+        120,
+        160
+      ],
+      "forcé": [
+        120,
+        160
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "calculatrice",
+    "cat": "outils",
+    "titre": "Calculatrice",
+    "aliases": [
+      "calculator",
+      "calcul"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "opération",
+      "addition",
+      "nombre"
+    ],
+    "quand": "Effectuer ou illustrer un calcul numérique étape par étape.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "éteinte",
+      "calcul",
+      "saisie",
+      "résultat"
+    ],
+    "defaut": "éteinte",
+    "box": {
+      "éteinte": [
+        110,
+        185
+      ],
+      "calcul": [
+        110,
+        185
+      ],
+      "saisie": [
+        110,
+        185
+      ],
+      "résultat": [
+        110,
+        185
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "camion",
+    "cat": "transport",
+    "titre": "Camion",
+    "aliases": [
+      "truck",
+      "poids lourd",
+      "camion de transport"
+    ],
+    "archetype": "véhicule",
+    "mots": [
+      "marchandise",
+      "livraison",
+      "transport routier"
+    ],
+    "quand": "Transporter des marchandises et montrer la différence entre camion vide, chargé et en déplacement.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "vide",
+      "chargé",
+      "roule",
+      "en-panne"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        240,
+        170
+      ],
+      "chargé": [
+        240,
+        170
+      ],
+      "roule": [
+        240,
+        170
+      ],
+      "en-panne": [
+        240,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "carnet-de-santé",
+    "cat": "santé",
+    "titre": "Carnet de santé",
+    "aliases": [
+      "carnet médical",
+      "health record",
+      "carnet vaccination"
+    ],
+    "archetype": "document",
+    "mots": [
+      "vaccination",
+      "patient",
+      "suivi médical"
+    ],
+    "quand": "Suivre les informations de santé et les vaccinations d'un enfant.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "fermé",
+      "ouvert",
+      "vaccin-coché"
+    ],
+    "defaut": "fermé",
+    "box": {
+      "fermé": [
+        150,
+        190
+      ],
+      "ouvert": [
+        150,
+        190
+      ],
+      "vaccin-coché": [
+        150,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "carte-mere",
+    "cat": "informatique",
+    "titre": "Carte mère",
+    "aliases": [
+      "motherboard",
+      "carte principale"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "circuits",
+      "processeur",
+      "mémoire",
+      "connecteurs"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "complète"
+    ],
+    "defaut": "complète",
+    "box": {
+      "complète": [
+        180,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "casque-de-chantier",
+    "cat": "sécurité",
+    "titre": "Casque de chantier",
+    "aliases": [
+      "casque",
+      "hard hat",
+      "helmet"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "chantier",
+      "EPI",
+      "sécurité"
+    ],
+    "quand": "Montrer un équipement de protection de la tête sur un chantier.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "posé",
+      "porté"
+    ],
+    "defaut": "posé",
+    "box": {
+      "posé": [
+        180,
+        130
+      ],
+      "porté": [
+        180,
+        130
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "cerveau",
+    "cat": "santé et anatomie",
+    "titre": "Cerveau",
+    "aliases": [
+      "brain",
+      "encéphale"
+    ],
+    "archetype": "vivant",
+    "mots": [
+      "mémoire",
+      "cognition",
+      "activité cérébrale",
+      "lobes"
+    ],
+    "quand": "Illustrer le cerveau et localiser une zone impliquée dans une activité.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "au-repos",
+      "en-activité",
+      "zone-surlignée"
+    ],
+    "defaut": "au-repos",
+    "box": {
+      "au-repos": [
+        160,
+        145
+      ],
+      "en-activité": [
+        160,
+        145
+      ],
+      "zone-surlignée": [
+        160,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "clavier",
+    "cat": "informatique",
+    "titre": "Clavier",
+    "aliases": [
+      "keyboard",
+      "clavier informatique"
+    ],
+    "archetype": "saisie",
+    "mots": [
+      "bases de l'informatique",
+      "ordinateur",
+      "apprentissage"
+    ],
+    "quand": "Illustrer une notion informatique dans une scène pédagogique.",
+    "jamais-quand": "Ne pas remplacer un schéma technique détaillé ou une photographie réaliste.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        150,
+        58
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "cle-usb",
+    "cat": "informatique",
+    "titre": "Clé USB",
+    "aliases": [
+      "clé mémoire",
+      "flash disk",
+      "mémoire USB"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "transfert de fichiers",
+      "stockage amovible"
+    ],
+    "quand": "Illustrer un composant informatique dans une leçon.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        150,
+        90
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "client-et-vendeur",
+    "cat": "commerce",
+    "titre": "Client et vendeur",
+    "aliases": [
+      "vendeur",
+      "acheteur",
+      "customer and seller"
+    ],
+    "archetype": "personne",
+    "mots": [
+      "commerce",
+      "transaction",
+      "client"
+    ],
+    "quand": "Illustrer une interaction commerciale entre un client et un vendeur.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "accueil",
+      "conseil",
+      "négociation",
+      "échange",
+      "vente-conclue"
+    ],
+    "defaut": "accueil",
+    "box": {
+      "accueil": [
+        190,
+        165
+      ],
+      "conseil": [
+        190,
+        165
+      ],
+      "négociation": [
+        190,
+        165
+      ],
+      "échange": [
+        190,
+        165
+      ],
+      "vente-conclue": [
+        190,
+        165
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "coche-et-croix",
+    "cat": "symboles",
+    "titre": "Coche et croix",
+    "aliases": [
+      "check cross",
+      "validation",
+      "vrai faux",
+      "checkmark"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "correct",
+      "incorrect",
+      "oui",
+      "non"
+    ],
+    "quand": "Distinguer une réponse correcte, une validation ou un élément refusé.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "coche",
+      "croix",
+      "neutre",
+      "validé",
+      "refusé"
+    ],
+    "defaut": "coche",
+    "box": {
+      "coche": [
+        140,
+        115
+      ],
+      "croix": [
+        140,
+        115
+      ],
+      "neutre": [
+        140,
+        115
+      ],
+      "validé": [
+        140,
+        115
+      ],
+      "refusé": [
+        140,
+        115
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "contrat",
+    "cat": "documents",
+    "titre": "Contrat",
+    "aliases": [
+      "agreement",
+      "accord écrit",
+      "contract"
+    ],
+    "archetype": "document",
+    "mots": [
+      "engagement",
+      "signature",
+      "parties"
+    ],
+    "quand": "Formaliser un accord entre des parties et montrer son état juridique.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "brouillon",
+      "signé",
+      "rompu"
+    ],
+    "defaut": "brouillon",
+    "box": {
+      "brouillon": [
+        120,
+        190
+      ],
+      "signé": [
+        120,
+        190
+      ],
+      "rompu": [
+        120,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "corbeille-informatique",
+    "cat": "informatique",
+    "titre": "Corbeille de l’ordinateur",
+    "aliases": [
+      "corbeille",
+      "recycle bin",
+      "fichiers supprimés"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "suppression",
+      "restauration",
+      "fichier"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "vide",
+      "contient-des-fichiers"
+    ],
+    "defaut": "contient-des-fichiers",
+    "box": {
+      "vide": [
+        130,
+        145
+      ],
+      "contient-des-fichiers": [
+        130,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "corps-humain",
+    "cat": "santé et anatomie",
+    "titre": "Corps humain",
+    "aliases": [
+      "anatomie",
+      "human body",
+      "silhouette humaine"
+    ],
+    "archetype": "vivant",
+    "mots": [
+      "organes",
+      "corps",
+      "santé"
+    ],
+    "quand": "Situer les grandes régions du corps humain ou introduire les organes.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "repos",
+      "mouvement",
+      "zone-surlignée",
+      "vue-des-organes"
+    ],
+    "defaut": "repos",
+    "box": {
+      "repos": [
+        140,
+        240
+      ],
+      "mouvement": [
+        140,
+        240
+      ],
+      "zone-surlignée": [
+        140,
+        240
+      ],
+      "vue-des-organes": [
+        140,
+        240
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "disque-de-stockage",
+    "cat": "informatique",
+    "titre": "Disque de stockage",
+    "aliases": [
+      "disque dur",
+      "SSD",
+      "HDD",
+      "stockage"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "conserver les fichiers",
+      "données",
+      "disque"
+    ],
+    "quand": "Illustrer un composant informatique dans une leçon.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        150,
+        130
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "disque-ssd",
+    "cat": "informatique",
+    "titre": "Disque SSD",
+    "aliases": [
+      "SSD",
+      "disque à mémoire flash",
+      "stockage SSD"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "stockage permanent",
+      "mémoire flash"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        150,
+        120
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "document-papier",
+    "cat": "documents",
+    "titre": "Document papier",
+    "aliases": [
+      "feuille",
+      "papier",
+      "fiche"
+    ],
+    "archetype": "document",
+    "mots": [
+      "texte",
+      "écriture",
+      "feuille"
+    ],
+    "quand": "Illustrer une notion informatique dans une scène pédagogique.",
+    "jamais-quand": "Ne pas remplacer un schéma technique détaillé ou une photographie réaliste.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        100,
+        126
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "document-pdf",
+    "cat": "documents",
+    "titre": "Document PDF",
+    "aliases": [
+      "pdf",
+      "portable document format",
+      "fichier PDF"
+    ],
+    "archetype": "document",
+    "mots": [
+      "document numérique",
+      "lecture",
+      "signature"
+    ],
+    "quand": "Présenter un document numérique au format PDF, consulté ou signé.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "fermé",
+      "ouvert",
+      "signé"
+    ],
+    "defaut": "fermé",
+    "box": {
+      "fermé": [
+        120,
+        190
+      ],
+      "ouvert": [
+        120,
+        190
+      ],
+      "signé": [
+        120,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "dossier",
+    "cat": "informatique",
+    "titre": "Dossier",
+    "aliases": [
+      "répertoire",
+      "folder",
+      "répertoire informatique"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "fichier",
+      "rangement",
+      "organisation"
+    ],
+    "quand": "Illustrer une notion informatique dans une scène pédagogique.",
+    "jamais-quand": "Ne pas remplacer un schéma technique détaillé ou une photographie réaliste.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        116,
+        94
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "ecran",
+    "cat": "informatique",
+    "titre": "Écran d’ordinateur",
+    "aliases": [
+      "moniteur",
+      "écran externe",
+      "monitor"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "affichage",
+      "pixels"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "allumé",
+      "éteint"
+    ],
+    "defaut": "allumé",
+    "box": {
+      "allumé": [
+        190,
+        155
+      ],
+      "éteint": [
+        190,
+        155
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "editeur-de-code",
+    "cat": "informatique",
+    "titre": "Éditeur de code",
+    "aliases": [
+      "IDE",
+      "éditeur de programmation",
+      "visual studio code"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "programmation",
+      "fichier source",
+      "syntaxe",
+      "code"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "code-visible"
+    ],
+    "defaut": "code-visible",
+    "box": {
+      "code-visible": [
+        190,
+        150
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "eniac",
+    "cat": "histoire de l'informatique",
+    "titre": "ENIAC",
+    "aliases": [
+      "Electronic Numerical Integrator and Computer",
+      "ordinateur historique"
+    ],
+    "archetype": "machine",
+    "mots": [
+      "histoire",
+      "ordinateur électronique",
+      "calculateur"
+    ],
+    "quand": "Présenter l'ENIAC comme un ordinateur historique composé de grandes armoires électroniques.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "arrêté",
+      "en-calcul",
+      "panneaux-allumés"
+    ],
+    "defaut": "arrêté",
+    "box": {
+      "arrêté": [
+        210,
+        205
+      ],
+      "en-calcul": [
+        210,
+        205
+      ],
+      "panneaux-allumés": [
+        210,
+        205
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "facture",
+    "cat": "documents",
+    "titre": "Facture",
+    "aliases": [
+      "invoice",
+      "note de paiement"
+    ],
+    "archetype": "document",
+    "mots": [
+      "montant",
+      "client",
+      "vente",
+      "comptabilité"
+    ],
+    "quand": "Présenter une facture commerciale avec lignes, montant et statut de paiement.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "vierge",
+      "remplie",
+      "payée",
+      "impayée",
+      "brouillon",
+      "émise"
+    ],
+    "defaut": "vierge",
+    "box": {
+      "vierge": [
+        130,
+        180
+      ],
+      "remplie": [
+        130,
+        180
+      ],
+      "payée": [
+        130,
+        180
+      ],
+      "impayée": [
+        130,
+        180
+      ],
+      "brouillon": [
+        130,
+        180
+      ],
+      "émise": [
+        130,
+        180
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "flèche",
+    "cat": "symboles",
+    "titre": "Flèche",
+    "aliases": [
+      "arrow",
+      "sens",
+      "direction"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "relation",
+      "liaison",
+      "étape"
+    ],
+    "quand": "Indiquer un sens, une relation, une étape ou un transfert entre deux éléments.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "droite",
+      "gauche",
+      "double-sens",
+      "bloquée",
+      "apparaît",
+      "pulse"
+    ],
+    "defaut": "droite",
+    "box": {
+      "droite": [
+        150,
+        85
+      ],
+      "gauche": [
+        150,
+        85
+      ],
+      "double-sens": [
+        150,
+        85
+      ],
+      "bloquée": [
+        150,
+        85
+      ],
+      "apparaît": [
+        150,
+        85
+      ],
+      "pulse": [
+        150,
+        85
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "gants-de-protection",
+    "cat": "sécurité",
+    "titre": "Gants de protection",
+    "aliases": [
+      "gants",
+      "gloves",
+      "EPI"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "protection des mains",
+      "hygiène",
+      "sécurité"
+    ],
+    "quand": "Montrer les gants qui protègent les mains lors d'une activité à risque.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "posés",
+      "enfilés"
+    ],
+    "defaut": "posés",
+    "box": {
+      "posés": [
+        170,
+        150
+      ],
+      "enfilés": [
+        170,
+        150
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "gilet-de-sécurité",
+    "cat": "sécurité",
+    "titre": "Gilet de sécurité",
+    "aliases": [
+      "gilet haute visibilité",
+      "reflective vest"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "chantier",
+      "EPI",
+      "visibilité"
+    ],
+    "quand": "Rendre visible une personne qui travaille près d'une circulation ou d'une zone à risque.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "porté",
+      "visible"
+    ],
+    "defaut": "porté",
+    "box": {
+      "porté": [
+        140,
+        180
+      ],
+      "visible": [
+        140,
+        180
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "graphique-en-courbe",
+    "cat": "données",
+    "titre": "Graphique en courbe",
+    "aliases": [
+      "courbe",
+      "line chart",
+      "évolution"
+    ],
+    "archetype": "instrument",
+    "mots": [
+      "données",
+      "statistiques",
+      "tendance"
+    ],
+    "quand": "Faire lire une évolution dans le temps ou comparer des valeurs successives.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "axes",
+      "courbe-tracée",
+      "point-surligné"
+    ],
+    "defaut": "axes",
+    "box": {
+      "axes": [
+        160,
+        155
+      ],
+      "courbe-tracée": [
+        160,
+        155
+      ],
+      "point-surligné": [
+        160,
+        155
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "groupe-de-personnes",
+    "cat": "personnes",
+    "titre": "Groupe de personnes",
+    "aliases": [
+      "équipe",
+      "groupe",
+      "team",
+      "people"
+    ],
+    "archetype": "personne",
+    "mots": [
+      "collaboration",
+      "réunion",
+      "collectif"
+    ],
+    "quand": "Montrer plusieurs personnes qui échangent, attendent ou travaillent ensemble.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "réunion",
+      "file-d'attente",
+      "cercle",
+      "équipe-au-travail"
+    ],
+    "defaut": "réunion",
+    "box": {
+      "réunion": [
+        190,
+        175
+      ],
+      "file-d'attente": [
+        190,
+        175
+      ],
+      "cercle": [
+        190,
+        175
+      ],
+      "équipe-au-travail": [
+        190,
+        175
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "imprimante",
+    "cat": "informatique",
+    "titre": "Imprimante",
+    "aliases": [
+      "printer",
+      "imprimante papier"
+    ],
+    "archetype": "périphérique",
+    "mots": [
+      "impression",
+      "papier",
+      "document imprimé"
+    ],
+    "quand": "Illustrer un composant informatique dans une leçon.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        170,
+        140
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "lavabo-et-savon",
+    "cat": "hygiène",
+    "titre": "Lavabo et savon",
+    "aliases": [
+      "lavabo",
+      "sink",
+      "handwashing",
+      "savon"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "hygiène",
+      "eau",
+      "propreté"
+    ],
+    "quand": "Montrer le lavage des mains et l'accès à l'eau et au savon.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "vide",
+      "eau-qui-coule"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        150,
+        170
+      ],
+      "eau-qui-coule": [
+        150,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "livre-de-loi",
+    "cat": "documents",
+    "titre": "Livre de loi",
+    "aliases": [
+      "code juridique",
+      "law book",
+      "recueil de lois"
+    ],
+    "archetype": "document",
+    "mots": [
+      "justice",
+      "règlement",
+      "législation"
+    ],
+    "quand": "Représenter un recueil de règles, de textes juridiques ou de lois.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "fermé",
+      "ouvert"
+    ],
+    "defaut": "fermé",
+    "box": {
+      "fermé": [
+        150,
+        170
+      ],
+      "ouvert": [
+        150,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "loupe",
+    "cat": "outils",
+    "titre": "Loupe",
+    "aliases": [
+      "magnifying glass",
+      "verre grossissant"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "observer",
+      "examiner",
+      "agrandir"
+    ],
+    "quand": "Agrandir un détail, observer une preuve ou examiner un élément précis.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "loin",
+      "sur-un-détail",
+      "repos",
+      "grossissement",
+      "inspection"
+    ],
+    "defaut": "loin",
+    "box": {
+      "loin": [
+        150,
+        190
+      ],
+      "sur-un-détail": [
+        150,
+        190
+      ],
+      "repos": [
+        150,
+        190
+      ],
+      "grossissement": [
+        150,
+        190
+      ],
+      "inspection": [
+        150,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "lunettes-et-bouchons-de-protection",
+    "cat": "sécurité",
+    "titre": "Lunettes et bouchons de protection",
+    "aliases": [
+      "lunettes de sécurité",
+      "lunettes de protection",
+      "bouchons d'oreilles",
+      "safety glasses",
+      "earplugs"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "EPI",
+      "yeux",
+      "ouïe",
+      "bruit"
+    ],
+    "quand": "Protéger les yeux et l'ouïe lors d'une activité bruyante ou à risque.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "portés"
+    ],
+    "defaut": "portés",
+    "box": {
+      "portés": [
+        180,
+        160
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "masque-de-protection",
+    "cat": "santé et sécurité",
+    "titre": "Masque de protection",
+    "aliases": [
+      "masque",
+      "face mask",
+      "masque respiratoire"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "EPI",
+      "poussière",
+      "protection respiratoire"
+    ],
+    "quand": "Montrer le port d'un masque pour réduire l'exposition aux poussières ou aux projections.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "posé",
+      "porté"
+    ],
+    "defaut": "posé",
+    "box": {
+      "posé": [
+        130,
+        145
+      ],
+      "porté": [
+        130,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "memoire-vive",
+    "cat": "informatique",
+    "titre": "Barrette de mémoire vive",
+    "aliases": [
+      "RAM",
+      "mémoire RAM",
+      "barrette RAM"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "mémoire",
+      "données temporaires",
+      "stockage temporaire"
+    ],
+    "quand": "Illustrer un composant informatique dans une leçon.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        190,
+        90
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "mètre-ruban",
+    "cat": "mesure",
+    "titre": "Mètre ruban",
+    "aliases": [
+      "ruban-mètre",
+      "metre",
+      "tape measure"
+    ],
+    "archetype": "instrument",
+    "mots": [
+      "longueur",
+      "dimension",
+      "mesurer"
+    ],
+    "quand": "Mesurer une longueur ou une distance dans un exercice pratique.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "enroulé",
+      "déroulé",
+      "rangé",
+      "mesure"
+    ],
+    "defaut": "enroulé",
+    "box": {
+      "enroulé": [
+        190,
+        125
+      ],
+      "déroulé": [
+        190,
+        125
+      ],
+      "rangé": [
+        190,
+        125
+      ],
+      "mesure": [
+        190,
+        125
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "multimètre",
+    "cat": "mesure",
+    "titre": "Multimètre",
+    "aliases": [
+      "multimeter",
+      "testeur électrique"
+    ],
+    "archetype": "instrument",
+    "mots": [
+      "tension",
+      "courant",
+      "résistance",
+      "voltmètre",
+      "ampèremètre"
+    ],
+    "quand": "Mesurer une grandeur électrique et lire la valeur affichée.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "éteint",
+      "mesure-tension",
+      "mesure-courant",
+      "mesure-résistance"
+    ],
+    "defaut": "éteint",
+    "box": {
+      "éteint": [
+        150,
+        210
+      ],
+      "mesure-tension": [
+        150,
+        210
+      ],
+      "mesure-courant": [
+        150,
+        210
+      ],
+      "mesure-résistance": [
+        150,
+        210
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "mur-peint",
+    "cat": "bâtiment et finition",
+    "titre": "Mur peint",
+    "aliases": [
+      "mur",
+      "wall painting",
+      "finition murale"
+    ],
+    "archetype": "structure",
+    "mots": [
+      "peinture",
+      "enduit",
+      "chantier",
+      "fissure"
+    ],
+    "quand": "Comparer un mur brut, enduit et peint, ou repérer un défaut de finition.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "brut",
+      "enduit",
+      "peint",
+      "défaut"
+    ],
+    "defaut": "brut",
+    "box": {
+      "brut": [
+        190,
+        170
+      ],
+      "enduit": [
+        190,
+        170
+      ],
+      "peint": [
+        190,
+        170
+      ],
+      "défaut": [
+        190,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "navigateur-web",
+    "cat": "informatique",
+    "titre": "Navigateur web",
+    "aliases": [
+      "browser",
+      "chrome",
+      "firefox",
+      "navigateur internet"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "site web",
+      "onglet",
+      "adresse web",
+      "internet"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "page-ouverte",
+      "chargement"
+    ],
+    "defaut": "page-ouverte",
+    "box": {
+      "page-ouverte": [
+        190,
+        145
+      ],
+      "chargement": [
+        190,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "neurone",
+    "cat": "santé et biologie",
+    "titre": "Neurone",
+    "aliases": [
+      "cellule nerveuse",
+      "neuron"
+    ],
+    "archetype": "cellule",
+    "mots": [
+      "système nerveux",
+      "signal nerveux",
+      "axone",
+      "dendrites"
+    ],
+    "quand": "Expliquer comment un neurone reçoit et transmet un signal nerveux.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "repos",
+      "signal"
+    ],
+    "defaut": "repos",
+    "box": {
+      "repos": [
+        220,
+        150
+      ],
+      "signal": [
+        220,
+        150
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "ordinateur-de-bureau",
+    "cat": "informatique",
+    "titre": "Ordinateur de bureau",
+    "aliases": [
+      "ordinateur fixe",
+      "ordinateur",
+      "poste informatique"
+    ],
+    "archetype": "machine",
+    "mots": [
+      "unité centrale",
+      "moniteur",
+      "poste de travail"
+    ],
+    "quand": "Montrer un poste informatique fixe avec écran et unité centrale.",
+    "jamais-quand": "Ne pas utiliser pour un ordinateur portable ou une tablette.",
+    "etats": [
+      "allumé",
+      "éteint"
+    ],
+    "defaut": "allumé",
+    "box": {
+      "allumé": [
+        220,
+        190
+      ],
+      "éteint": [
+        220,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "ordinateur-portable",
+    "cat": "informatique",
+    "titre": "Ordinateur portable",
+    "aliases": [
+      "laptop",
+      "pc portable",
+      "notebook"
+    ],
+    "archetype": "machine",
+    "mots": [
+      "écran",
+      "clavier",
+      "webcam",
+      "ordinateur mobile"
+    ],
+    "quand": "Montrer un ordinateur portable ouvert avec son écran, son clavier et son pavé tactile.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        190,
+        150
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "panneau-de-sécurité",
+    "cat": "sécurité",
+    "titre": "Panneau de sécurité",
+    "aliases": [
+      "signalisation",
+      "safety sign",
+      "panneau"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "consigne",
+      "risque",
+      "prévention"
+    ],
+    "quand": "Signaler un danger, une interdiction, une obligation ou une consigne de sécurité.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "interdiction",
+      "danger",
+      "obligation",
+      "secours",
+      "information"
+    ],
+    "defaut": "interdiction",
+    "box": {
+      "interdiction": [
+        150,
+        160
+      ],
+      "danger": [
+        150,
+        160
+      ],
+      "obligation": [
+        150,
+        160
+      ],
+      "secours": [
+        150,
+        160
+      ],
+      "information": [
+        150,
+        160
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "panneau-solaire",
+    "cat": "énergie",
+    "titre": "Panneau solaire",
+    "aliases": [
+      "photovoltaïque",
+      "solar panel",
+      "panneau photovoltaïque"
+    ],
+    "archetype": "astre-météo",
+    "mots": [
+      "soleil",
+      "électricité",
+      "énergie renouvelable"
+    ],
+    "quand": "Expliquer comment un panneau photovoltaïque reçoit la lumière pour produire de l'électricité.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "nuit",
+      "jour",
+      "ombré",
+      "incliné"
+    ],
+    "defaut": "nuit",
+    "box": {
+      "nuit": [
+        190,
+        220
+      ],
+      "jour": [
+        190,
+        220
+      ],
+      "ombré": [
+        190,
+        220
+      ],
+      "incliné": [
+        190,
+        220
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "personne",
+    "cat": "personnes",
+    "titre": "Personne",
+    "aliases": [
+      "person",
+      "humain",
+      "apprenant",
+      "professionnel"
+    ],
+    "archetype": "personne",
+    "mots": [
+      "individu",
+      "personnage",
+      "utilisateur"
+    ],
+    "quand": "Représenter un apprenant, un professionnel ou un interlocuteur qui agit dans la scène.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "debout",
+      "assise",
+      "lève-la-main",
+      "marche",
+      "pointe",
+      "porte-un-objet",
+      "parle",
+      "réfléchit",
+      "inquiète",
+      "contente"
+    ],
+    "defaut": "debout",
+    "box": {
+      "debout": [
+        110,
+        160
+      ],
+      "assise": [
+        110,
+        160
+      ],
+      "lève-la-main": [
+        110,
+        160
+      ],
+      "marche": [
+        110,
+        160
+      ],
+      "pointe": [
+        110,
+        160
+      ],
+      "porte-un-objet": [
+        110,
+        160
+      ],
+      "parle": [
+        110,
+        160
+      ],
+      "réfléchit": [
+        110,
+        160
+      ],
+      "inquiète": [
+        110,
+        160
+      ],
+      "contente": [
+        110,
+        160
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "pile-de-pièces-et-billets",
+    "cat": "finance",
+    "titre": "Pile de pièces et billets",
+    "aliases": [
+      "argent",
+      "pièces et billets",
+      "money stack"
+    ],
+    "archetype": "symbole",
+    "mots": [
+      "FCFA",
+      "monnaie",
+      "épargne",
+      "somme"
+    ],
+    "quand": "Représenter une somme d'argent ou comparer de petites et grandes quantités.",
+    "jamais-quand": "Ne pas remplacer un document réel, une notice de sécurité ou un instrument certifié.",
+    "etats": [
+      "petite",
+      "grande"
+    ],
+    "defaut": "petite",
+    "box": {
+      "petite": [
+        200,
+        150
+      ],
+      "grande": [
+        200,
+        150
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "pot-de-peinture",
+    "cat": "peinture",
+    "titre": "Pot de peinture",
+    "aliases": [
+      "pot peinture",
+      "paint can",
+      "seau de peinture"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "peinture",
+      "rouleau",
+      "couleur"
+    ],
+    "quand": "Montrer le contenant de peinture avant, pendant ou après son utilisation.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "fermé",
+      "ouvert",
+      "vide"
+    ],
+    "defaut": "fermé",
+    "box": {
+      "fermé": [
+        145,
+        170
+      ],
+      "ouvert": [
+        145,
+        170
+      ],
+      "vide": [
+        145,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "processeur",
+    "cat": "informatique",
+    "titre": "Processeur",
+    "aliases": [
+      "CPU",
+      "puce",
+      "microprocesseur"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "calcul",
+      "traitement",
+      "unité de calcul"
+    ],
+    "quand": "Illustrer un composant informatique dans une leçon.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        130,
+        130
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "registre-et-cahier",
+    "cat": "documents",
+    "titre": "Registre et cahier",
+    "aliases": [
+      "cahier",
+      "registre",
+      "journal de suivi",
+      "notebook"
+    ],
+    "archetype": "document",
+    "mots": [
+      "notes",
+      "suivi",
+      "écriture"
+    ],
+    "quand": "Présenter un registre de suivi, un cahier de notes ou une trace écrite.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "fermé",
+      "ouvert",
+      "ligne-ajoutée",
+      "rempli"
+    ],
+    "defaut": "fermé",
+    "box": {
+      "fermé": [
+        150,
+        170
+      ],
+      "ouvert": [
+        150,
+        170
+      ],
+      "ligne-ajoutée": [
+        150,
+        170
+      ],
+      "rempli": [
+        150,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "réservoir",
+    "cat": "industrie et eau",
+    "titre": "Réservoir",
+    "aliases": [
+      "cuve",
+      "tank",
+      "réserve d'eau"
+    ],
+    "archetype": "conteneur",
+    "mots": [
+      "stockage",
+      "liquide",
+      "niveau",
+      "eau"
+    ],
+    "quand": "Montrer le stockage d'un liquide et le niveau disponible.",
+    "jamais-quand": "Ne pas remplacer une coupe technique, une photo de référence ou une mesure réelle.",
+    "etats": [
+      "vide",
+      "plein",
+      "niveau-bas",
+      "fuite"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        180,
+        220
+      ],
+      "plein": [
+        180,
+        220
+      ],
+      "niveau-bas": [
+        180,
+        220
+      ],
+      "fuite": [
+        180,
+        220
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "routeur-wifi",
+    "cat": "informatique",
+    "titre": "Routeur Wi-Fi",
+    "aliases": [
+      "routeur",
+      "wifi",
+      "box internet",
+      "point d’accès"
+    ],
+    "archetype": "signal",
+    "mots": [
+      "réseau sans fil",
+      "connexion",
+      "antenne"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "connecté",
+      "déconnecté"
+    ],
+    "defaut": "connecté",
+    "box": {
+      "connecté": [
+        170,
+        145
+      ],
+      "déconnecté": [
+        170,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "serveur-informatique",
+    "cat": "informatique",
+    "titre": "Serveur informatique",
+    "aliases": [
+      "serveur",
+      "serveur web",
+      "rack serveur"
+    ],
+    "archetype": "machine",
+    "mots": [
+      "hébergement",
+      "données",
+      "services réseau"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "actif",
+      "arrêté"
+    ],
+    "defaut": "actif",
+    "box": {
+      "actif": [
+        150,
+        190
+      ],
+      "arrêté": [
+        150,
+        190
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "smartphone",
+    "cat": "informatique",
+    "titre": "Smartphone",
+    "aliases": [
+      "téléphone",
+      "téléphone portable",
+      "mobile"
+    ],
+    "archetype": "machine",
+    "mots": [
+      "application",
+      "écran tactile",
+      "communication"
+    ],
+    "quand": "Illustrer un composant informatique dans une leçon.",
+    "jamais-quand": "Ne pas utiliser pour remplacer une photographie lorsqu'un modèle réel précis est nécessaire.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        100,
+        160
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "soleil",
+    "cat": "nature",
+    "titre": "Soleil",
+    "aliases": [
+      "sun",
+      "soleil journée"
+    ],
+    "archetype": "astre-météo",
+    "mots": [
+      "jour",
+      "lumière",
+      "lever du soleil",
+      "coucher"
+    ],
+    "quand": "Illustrer la position du soleil et les variations de lumière au cours de la journée.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "lever",
+      "midi",
+      "coucher"
+    ],
+    "defaut": "lever",
+    "box": {
+      "lever": [
+        170,
+        170
+      ],
+      "midi": [
+        170,
+        170
+      ],
+      "coucher": [
+        170,
+        170
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "souris-informatique",
+    "cat": "informatique",
+    "titre": "Souris",
+    "aliases": [
+      "mouse",
+      "souris d'ordinateur"
+    ],
+    "archetype": "périphérique",
+    "mots": [
+      "bases de l'informatique",
+      "ordinateur",
+      "apprentissage"
+    ],
+    "quand": "Illustrer une notion informatique dans une scène pédagogique.",
+    "jamais-quand": "Ne pas remplacer un schéma technique détaillé ou une photographie réaliste.",
+    "etats": [
+      "normal"
+    ],
+    "defaut": "normal",
+    "box": {
+      "normal": [
+        56,
+        78
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "tableau-de-bord",
+    "cat": "gestion",
+    "titre": "Tableau de bord",
+    "aliases": [
+      "dashboard",
+      "pilotage",
+      "indicateurs"
+    ],
+    "archetype": "écran",
+    "mots": [
+      "KPI",
+      "suivi",
+      "performance"
+    ],
+    "quand": "Synthétiser plusieurs indicateurs de suivi dans une interface de pilotage.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "vide",
+      "indicateurs",
+      "mesures",
+      "alerte"
+    ],
+    "defaut": "vide",
+    "box": {
+      "vide": [
+        170,
+        145
+      ],
+      "indicateurs": [
+        170,
+        145
+      ],
+      "mesures": [
+        170,
+        145
+      ],
+      "alerte": [
+        170,
+        145
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "tampon",
+    "cat": "documents",
+    "titre": "Tampon",
+    "aliases": [
+      "cachet",
+      "stamp",
+      "sceau"
+    ],
+    "archetype": "outil",
+    "mots": [
+      "approbation",
+      "réception",
+      "validation"
+    ],
+    "quand": "Apposer une marque de validation, de réception ou d'approbation sur un document.",
+    "jamais-quand": "Ne pas substituer ce dessin à une photographie ou à un plan technique coté.",
+    "etats": [
+      "posé",
+      "appuyé",
+      "encre",
+      "validé"
+    ],
+    "defaut": "posé",
+    "box": {
+      "posé": [
+        130,
+        125
+      ],
+      "appuyé": [
+        130,
+        125
+      ],
+      "encre": [
+        130,
+        125
+      ],
+      "validé": [
+        130,
+        125
+      ]
+    },
+    "animations": []
+  },
+  {
+    "id": "unite-centrale",
+    "cat": "informatique",
+    "titre": "Unité centrale",
+    "aliases": [
+      "tour ordinateur",
+      "boîtier PC",
+      "case"
+    ],
+    "archetype": "machine",
+    "mots": [
+      "boîtier",
+      "carte mère",
+      "alimentation"
+    ],
+    "quand": "Expliquer visuellement un composant ou une notion informatique.",
+    "jamais-quand": "Ne pas remplacer une photographie lorsqu'une référence matérielle précise est étudiée.",
+    "etats": [
+      "arrêtée",
+      "en-fonctionnement"
+    ],
+    "defaut": "en-fonctionnement",
+    "box": {
+      "arrêtée": [
+        140,
+        190
+      ],
+      "en-fonctionnement": [
+        140,
+        190
+      ]
+    },
+    "animations": []
+  }
+]
