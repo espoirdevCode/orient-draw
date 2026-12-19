@@ -1,0 +1,80 @@
+# ORIENT Draw
+
+Bibliothèque centrale de dessins pédagogiques réutilisables pour ORIENT SKILL.
+
+> Source de vérité des objets dessinés, de leurs états, de leurs animations et des gabarits de composition. Le moteur de cours consomme cette bibliothèque ; il ne la définit pas.
+
+## Objectif
+
+Permettre aux auteurs de cours et au moteur de :
+- trouver un dessin adapté à une intention pédagogique ;
+- afficher un objet dans un état explicite ;
+- animer cet objet uniquement lorsque la narration décrit le changement ;
+- composer plusieurs objets dans des mises en page cohérentes ;
+- réutiliser les mêmes dessins entre les leçons et les modules.
+
+## Principes non négociables
+
+1. Pas de dessin sans justification pédagogique (`quand` / `jamais-quand`).
+2. Dessin progressif Rough.js, trait après trait ; GSAP intervient après le tracé.
+3. Identifiants complets en français, normalisés NFC ; alias FR/EN réservés à la recherche.
+4. Une seule source de vérité dans ce dépôt ; les kits consommateurs sont synchronisés depuis celui-ci.
+5. Aucun changement imposé au lecteur SKILL existant pendant la construction de la bibliothèque.
+6. États explicites, boîtes exactes par état et rendu déterministe avec seed stable.
+7. Personnages toujours engagés dans une action et reliés à une cible.
+8. Optimisation Android d'entrée de gamme et connexion lente : pas de bitmap embarqué, dégradé, ombre ou flou.
+
+## Architecture cible
+
+```text
+orient-draw/
+├── dessins/                 # Source unique des dessins
+│   ├── index.js             # Registre et recherche
+│   ├── archetypes.js        # 18 archétypes × 4 animations
+│   ├── gabarits.js          # Compositions pédagogiques
+│   ├── personnages.js       # Corps, poses, tenues et actions
+│   ├── categories/           # Objets regroupés par domaine
+│   └── manifeste.json       # Généré
+├── tools/
+│   ├── gen-catalogue.js
+│   ├── check-dessins.js
+│   └── sync-dessins.js
+├── docs/
+│   ├── ORIENT-API-DESSINS-SPEC.md
+│   ├── BESOINS-DESSINS.md
+│   ├── BRIEF-BIBLIOTHEQUE-DESSINS.md
+│   └── ORIENT-PLAN-MAITRE-v2.md
+├── demo/
+│   └── dessins.html
+└── README.md
+```
+
+L'arborescence est une cible de conception : elle sera ajustée après inventaire complet des objets et des contraintes du moteur. Les fichiers générés (catalogue, fiche de pioche, manifeste) ne seront jamais édités manuellement.
+
+## Contrat d'API visé
+
+- `dw` : dessiner un objet dans un état donné.
+- `da` : animer un objet déjà dessiné.
+- `gb` : déployer un gabarit de composition en opérations primitives validables.
+
+Les opérateurs historiques du lecteur restent compatibles. Leur adaptation est hors du périmètre de ce dépôt tant que la bibliothèque autonome n'est pas construite et validée.
+
+## Plan de livraison
+
+- **Phase 0 — Fondations** : registre, contrat, archétypes, gabarits, personnages, validateur autonome, outils et démonstrateur.
+- **Phase 1 — Socle** : objets prioritaires et gabarits nécessaires aux parcours de référence.
+- **Phase 2 — Couverture métier** : livraison des familles par vagues, avec contrôle automatisé et revue visuelle.
+- **Phase 3 — Extensions** : nouvelles activités interactives, uniquement après évolution explicite du moteur consommateur.
+
+Une phase n'est déclarée terminée qu'avec preuves : contrôles automatisés, inventaire cohérent, démonstration visuelle et rapport de livraison.
+
+## Hors périmètre initial
+
+- Refonte du moteur ORIENT SKILL en production.
+- Modification des leçons, de `index.html`, de `config.js` ou du CSS existant.
+- Connexion ou migration automatique de la base de données.
+- Génération manuelle des catalogues qui doivent être produits par les outils.
+
+## État
+
+Dépôt initialisé. La construction des dessins et des outils commence après l'audit des documents sources et la stabilisation du contrat.
