@@ -19,7 +19,7 @@ test("expansion : un gabarit produit des opérations dw avec noms uniques", () =
 });
 
 test("expansion : refuse un nombre d'éléments hors contrat", () => {
-  assert.throws(() => expandTemplate("cycle-ferme", {items:[{id:"a"},{id:"b"}]}), /entre 3 et 6/);
+  assert.throws(() => expandTemplate("cycle-fermé", {items:[{id:"a"},{id:"b"}]}), /entre 3 et 6/);
 });
 
 test("personnage : exige une pose, une tenue et une cible", () => {
@@ -39,6 +39,10 @@ test("personnage-en-action : le personnage est toujours associé à sa cible", (
   assert.equal(result.composition.relations[0].type,"agit-sur");
 });
 
-test("personnage-en-action : refuse une cible absente", () => {
+test("personnage-en-action : refuse une cible absente ou incohérente", () => {
   assert.throws(() => expandCharacterTemplate({personnage:{pose:"debout",tenue:"civil",cible:{type:"bulle",texte:"Bonjour"}}}), /objet cible obligatoire/);
+  assert.throws(() => expandCharacterTemplate({
+    personnage:{pose:"debout",tenue:"civil",cible:{type:"objet",id:"table"}},
+    objet:{id:"ordinateur"}
+  }), /même objet/);
 });
