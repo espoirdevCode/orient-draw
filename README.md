@@ -28,13 +28,13 @@ Permettre aux auteurs de cours et au moteur de :
 
 ```text
 orient-draw/
-├── dessins/                 # Source unique des dessins
-│   ├── index.js             # Registre et recherche
-│   ├── archetypes.js        # 18 archétypes × 4 animations
-│   ├── gabarits.js          # Compositions pédagogiques
-│   ├── personnages.js       # Corps, poses, tenues et actions
-│   ├── categories/           # Objets regroupés par domaine
-│   └── manifeste.json       # Généré
+├── src/                     # Source ESM consommée par le navigateur
+│   ├── objects/              # Objets pédagogiques par domaine
+│   ├── registry/             # Registre, recherche et validation
+│   ├── archetypes/           # 18 archétypes × 4 capacités
+│   ├── templates/            # Compositions pédagogiques
+│   ├── characters/           # Personnages, poses et cibles
+│   └── render/               # Adaptateur Rough.js + GSAP
 ├── tools/
 │   ├── gen-catalogue.js
 │   ├── check-dessins.js
@@ -93,10 +93,10 @@ Le premier socle ESM est en place :
 - constructeurs d’opérations structurées `dw`, `da` et `gb` ;
 - tests natifs Node et contrôle du contrat des archétypes.
 
-Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Un premier catalogue de six objets fondamentaux est disponible (ordinateur, clavier, souris, document, dossier et bureau). La démonstration [dessins.html](demo/dessins.html) présente une scène complète avec personnage, connecteur, tracé progressif, changement d’état de l’écran et mise en évidence du clavier. Le catalogue métier, les compositions spécialisées et les animations dédiées restent à enrichir. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
+Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md) et [le renderer Rough.js v0](docs/RENDERER-ROUGH-v0.md). Le catalogue contient maintenant 24 objets enregistrés : 6 objets fondamentaux, 7 objets informatiques et 11 composants spécialisés (écran, unité centrale, réseau, serveur, carte mère, SSD, base de données, navigateur, éditeur de code et corbeille). La galerie [galerie.html](demo/galerie.html) expose ces 11 nouveaux dessins avec sélection d'état et rejeu du tracé. La scène [dessins.html](demo/dessins.html) reste la démonstration narrative de composition. La couverture des 623 objets du besoin global n'est pas achevée ; la bibliothèque doit être étendue par familles et validée visuellement avant synchronisation dans les kits.
 
 ## Gabarits et personnages v0
 
-Le dépôt contient les 24 gabarits, un contrat de personnage structuré et six objets fondamentaux. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées sous forme de connecteurs. Les compositions spécialisées des 24 gabarits restent à compléter.
+Le dépôt contient les 24 gabarits, un contrat de personnage structuré et 24 objets pédagogiques enregistrés. Le renderer Rough.js dessine les personnages, les objets enregistrés et les relations nommées sous forme de connecteurs. Les compositions spécialisées des 24 gabarits restent à compléter.
 
 Voir [le contrat gabarits/personnages](docs/GABARITS-PERSONNAGES-v0.md) et les tests [templates.test.js](tests/templates.test.js) et [objects.test.js](tests/objects.test.js).
