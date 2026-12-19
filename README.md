@@ -83,3 +83,14 @@ Une phase n'est déclarée terminée qu'avec preuves : contrôles automatisés, 
 ## État
 
 Dépôt documentaire audité. La source unique et le plan de phase 0 sont actés ; aucun moteur ni dessin n’est encore implémenté. L’implémentation commence par le contrat technique et les tests du registre.
+
+## Socle technique v0
+
+Le premier socle ESM est en place :
+- registre pur avec `def/get/search/suggere/liste/manifeste` ;
+- validation des identifiants, états et boîtes géométriques par état ;
+- 18 archétypes déclarés avec quatre capacités chacun ;
+- constructeurs d’opérations structurées `dw`, `da` et `gb` ;
+- tests natifs Node et contrôle du contrat des archétypes.
+
+Voir [le contrat technique v0](docs/CONTRAT-TECHNIQUE-v0.md). Aucun dessin concret ni rendu Rough.js/GSAP n’est encore livré. Les tests doivent être exécutés localement avant de considérer ce socle comme validé.
