@@ -59,75 +59,42 @@
     </section>
   </main>
   <script type="module">
-    import rough from "https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm";
-    import { gsap } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm";
-    import { createRoughRenderer, dw, createCharacter, createFundamentalRegistry } from "../src/index.js";
-
-    const svg = document.querySelector("#scene");
-    const status = document.querySelector("#status");
-    const buttons = [...document.querySelectorAll("button")];
-    const registry = createFundamentalRegistry();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const renderer = createRoughRenderer({ svg, registry, rough, gsap, width:960, height:540, seed:23 });
-    let screenState = "allumé";
-
-    function scene() {
-      const person = createCharacter({
-        id:"amina", pose:"pointe", tenue:"civil",
-        cible:{type:"objet", id:"ordinateur-de-bureau"}
-      });
-      return {
-        op:"gb-expanded",
-        id:"scène-de-métier",
-        operations:[
-          dw("bureau", 500, 438, {nom:"bureau", s:1, dureeTracé: reducedMotion ? 0.12 : 1.1}),
-          dw("ordinateur-de-bureau", 485, 355, {nom:"ordinateur", etat:screenState, s:1.05, dureeTracé: reducedMotion ? 0.12 : 1.1}),
-          dw("clavier", 475, 397, {nom:"clavier", s:.9}),
-          dw("souris-informatique", 610, 397, {nom:"souris", s:.85}),
-          dw("document-papier", 750, 360, {nom:"document", s:.82}),
-          dw("dossier", 850, 360, {nom:"dossier", s:.78}),
-          dw("personne", 175, 292, {nom:"amina", s:1.08, personnage:person})
-        ],
-        composition:{
-          titre:"DÉCOUVRIR UN POSTE INFORMATIQUE",
-          relations:[{type:"montre",source:"amina",cible:"ordinateur"}]
-        }
-      };
+    const svg=document.querySelector("#scene");
+    const status=document.querySelector("#status");
+    const buttons=[...document.querySelectorAll("button")];
+    let renderer=null, api=null, state="allumé", focused=false, mode="fallback";
+    const NS="http://www.w3.org/2000/svg";
+    function el(tag,attrs,parent=svg){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));parent.appendChild(n);return n;}
+    function txt(value,x,y,size=14){const n=el("text",{x,y,fill:"#27272a","font-size":size,"font-family":"system-ui,sans-serif"});n.textContent=value;return n;}
+    function fallback(){
+      svg.replaceChildren();
+      const title=el("title",{id:"scene-title"});title.textContent="Découverte d’un poste informatique";
+      const desc=el("desc",{id:"scene-desc"});desc.textContent="Une personne montre un ordinateur, un clavier, une souris, un document et un dossier.";
+      const g=el("g",{fill:"none",stroke:"#27272a","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
+      el("path",{d:"M300 448H900M345 448L330 510M855 448L870 510"},g);
+      el("rect",{x:465,y:190,width:260,height:175,rx:8,fill:"#fafafa"},g);
+      el("rect",{x:482,y:207,width:226,height:132,fill:state==="allumé"?"#dbeafe":"#e4e4e7"},g);
+      if(state==="allumé")el("path",{d:"M505 307L550 264L580 287L625 235L680 278",stroke:"#2563eb"},g);
+      el("path",{d:"M595 365V390M550 390H640"},g);
+      el("rect",{x:748,y:275,width:78,height:145,rx:5,fill:"#f4f4f5"},g);
+      el("rect",{x:470,y:400,width:205,height:29,rx:6,fill:focused?"#bfdbfe":"#fafafa",stroke:focused?"#2563eb":"#27272a","stroke-width":focused?6:3},g);
+      for(let i=0;i<12;i++)el("rect",{x:480+i*15,y:407,width:10,height:7,rx:1,stroke:"#71717a","stroke-width":1},g);
+      el("path",{d:"M690 400C690 385 725 385 725 400V417C725 438 690 438 690 417Z"},g);
+      el("path",{d:"M760 165H815L835 185V250H760ZM815 165V185H835M770 205H823M770 218H823M770 231H810"},g);
+      el("path",{d:"M845 198H875L887 211H925V260H845Z",fill:"#eff6ff"},g);
+      const p=el("g",{});el("circle",{cx:190,cy:245,r:29,fill:"#fef3c7"},p);el("path",{d:"M175 239Q190 229 205 239M181 255Q190 263 199 255M160 282Q190 265 220 282L235 385H145Z",fill:"#dbeafe"},p);el("path",{d:"M158 300L120 350L95 340M220 300L270 270L310 270M170 385L160 440M210 385L220 440"},p);
+      txt("DÉCOUVRIR UN POSTE INFORMATIQUE",480,90,19);txt("AMINA",170,475,13);txt("ÉCRAN",580,180,12);txt("UNITÉ CENTRALE",748,438,11);txt("CLAVIER",550,465,12);txt("SOURIS",690,465,12);txt("DOCUMENT",770,275,11);txt("DOSSIER",855,285,11);
     }
-
-    function render() {
-      buttons.forEach(button => button.disabled = true);
-      status.textContent = "Dessin de la scène…";
-      try {
-        renderer.renderExpanded(scene());
-        status.textContent = "Scène dessinée · 7 éléments";
-      } catch (error) {
-        status.textContent = "Erreur : " + error.message;
-        console.error(error);
-      } finally {
-        buttons.forEach(button => button.disabled = false);
-      }
-      document.querySelector("#power").textContent = screenState === "allumé" ? "Éteindre l’écran" : "Allumer l’écran";
-    }
-
-    document.querySelector("#replay").addEventListener("click", render);
-    document.querySelector("#power").addEventListener("click", () => {
-      screenState = screenState === "allumé" ? "éteint" : "allumé";
-      render();
-    });
-    document.querySelector("#focus").addEventListener("click", () => {
-      if (reducedMotion) { status.textContent = "Animation désactivée par votre préférence de mouvement réduit."; return; }
-      try {
-        renderer.animate("clavier", "animate-2");
-        status.textContent = "Le clavier est mis en évidence.";
-      } catch (error) { status.textContent = error.message; }
-    });
-    document.querySelector("#clear").addEventListener("click", () => {
-      renderer.clear();
-      status.textContent = "Scène effacée.";
-    });
-
-    render();
+    function update(){document.querySelector("#power").textContent=state==="allumé"?"Éteindre l’écran":"Allumer l’écran";document.querySelector("#focus").textContent=focused?"Retirer la mise en évidence":"Mettre le clavier en évidence";}
+    function render(){buttons.forEach(x=>x.disabled=true);try{if(renderer){const person=api.createCharacter({id:"amina",pose:"pointe",tenue:"civil",cible:{type:"objet",id:"ordinateur-de-bureau"}});const ops=[api.dw("bureau",500,438,{nom:"bureau",s:1}),api.dw("ordinateur-de-bureau",485,355,{nom:"ordinateur",etat:state,s:1.05}),api.dw("clavier",475,397,{nom:"clavier",s:.9}),api.dw("souris-informatique",610,397,{nom:"souris",s:.85}),api.dw("document-papier",750,360,{nom:"document",s:.82}),api.dw("dossier",850,360,{nom:"dossier",s:.78}),api.dw("personne",175,292,{nom:"amina",s:1.08,personnage:person})];renderer.renderExpanded({op:"gb-expanded",id:"scène-de-métier",operations:ops,composition:{titre:"DÉCOUVRIR UN POSTE INFORMATIQUE",relations:[{source:"amina",cible:"ordinateur"}]}});}else fallback();status.textContent=mode==="rough"?"Scène dessinée · Rough.js":"Rendu de secours actif · sans dépendance CDN";}catch(e){console.error(e);renderer=null;mode="fallback";fallback();status.textContent="Moteur indisponible : "+(e.message||"erreur");}finally{buttons.forEach(x=>x.disabled=false);update();}}
+    document.querySelector("#replay").addEventListener("click",render);
+    document.querySelector("#power").addEventListener("click",()=>{state=state==="allumé"?"éteint":"allumé";render();});
+    document.querySelector("#focus").addEventListener("click",()=>{focused=!focused;if(renderer&&mode==="rough"){try{renderer.animate("clavier","animate-2");}catch(e){console.warn(e);}}else fallback();status.textContent=focused?"Clavier mis en évidence.":"Mise en évidence retirée.";update();});
+    document.querySelector("#clear").addEventListener("click",()=>{if(renderer)renderer.clear();else svg.replaceChildren();status.textContent="Scène effacée.";});
+    async function boot(){status.textContent="Chargement de Rough.js…";try{let rm;try{rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm");}catch(e){rm=await import("https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.esm.js");}api=await import("../src/index.js");let gsap=null;try{const gm=await import("https://cdn.jsdelivr.net/npm/gsap@3.14.2/+esm");gsap=gm.gsap||gm.default||null;}catch(e){console.warn("GSAP facultatif indisponible",e);}renderer=api.createRoughRenderer({svg,registry:api.createFundamentalRegistry(),rough:rm.default||rm,gsap,width:960,height:540,seed:23});mode="rough";render();}catch(e){console.error("Initialisation ORIENT Draw",e);mode="fallback";fallback();status.textContent="Mode de secours : "+(e.message||"CDN indisponible");buttons.forEach(x=>x.disabled=false);update();}}
+    fallback();
+    status.textContent="Aperçu disponible · chargement du moteur Rough.js…";
+    boot();
   </script>
 </body>
 </html>
