@@ -6,34 +6,34 @@ Le catalogue reprend les 24 compositions du §2 de `BESOINS-DESSINS.md`. Les coo
 
 ## Catalogue
 
-Les identifiants canoniques sont en minuscules ASCII avec tirets pour conserver la compatibilité avec les noms de gabarits de la spécification. Les titres restent en français accentué.
+Les identifiants canoniques conservent les accents français et les apostrophes présents dans le besoin source ; ils sont normalisés en Unicode NFC. La recherche tolérante aux accents sera appliquée au registre des gabarits. Les titres restent en français accentué.
 
 | Identifiant | Éléments attendus |
 |---|---:|
 | processus-en-trois-temps | 3 |
-| processus-en-etapes-numerotees | 3–5 |
-| comparaison-a-deux-colonnes | 2 |
+| processus-en-étapes-numérotées | 3–5 |
+| comparaison-à-deux-colonnes | 2 |
 | avant-et-apres | 2 |
 | bon-et-mauvais-geste | 2 |
 | frise-chronologique | 3–5 |
-| cycle-ferme | 3–6 |
-| pyramide-a-niveaux | 3–5 |
+| cycle-fermé | 3–6 |
+| pyramide-à-niveaux | 3–5 |
 | entonnoir | 2–5 |
-| balance-a-deux-plateaux | 2 |
+| balance-à-deux-plateaux | 2 |
 | organigramme-simple | 3–5 |
 | tableau-de-valeurs-travaille | 2–5 |
-| schema-en-couches | 3–5 |
+| schéma-en-couches | 3–5 |
 | personnage-en-action | 2 |
 | dialogue-a-deux | 2 |
-| objet-central-et-legendes | 3–5 |
+| objet-central-et-légendes | 3–5 |
 | objet-eclate | 3–5 |
 | coupe-et-vue-de-dessus | 2 |
-| schema-de-circuit | 3–4 |
-| carte-et-itineraire | 3–6 |
-| graphique-construit-pas-a-pas | 2–5 |
-| simulation-d-interface | 2–5 |
-| liste-de-controle-dessinee | 2–5 |
-| scene-de-metier | 3–5 |
+| schéma-de-circuit | 3–4 |
+| carte-et-itinéraire | 3–6 |
+| graphique-construit-pas-à-pas | 2–5 |
+| simulation-d'interface | 2–5 |
+| liste-de-contrôle-dessinée | 2–5 |
+| scène-de-métier | 3–5 |
 
 ## Personnage structuré
 
