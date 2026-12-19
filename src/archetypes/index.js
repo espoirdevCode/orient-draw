@@ -36,7 +36,7 @@ export const ARCHETYPES = Object.freeze(Object.fromEntries(
       })
     ])))
   })])
-);
+));
 
 export function getArchetype(id) {
   return ARCHETYPES[id] ?? null;
