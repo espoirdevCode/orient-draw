@@ -1,4 +1,5 @@
 import { drawCharacter } from "./character.js";
+import { adaptOperations } from "../adapters/operations.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const DEFAULTS = Object.freeze({width:960,height:540,ink:"#f8fafc",accent:"#fde047",seed:4242,roughness:1,bowing:0.8,strokeWidth:2,fillStyle:"hachure",hachureAngle:-36,hachureGap:7,fillWeight:0.85,animationSpeed:1});
@@ -96,9 +97,12 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
   const options={...DEFAULTS,...settings};
   const roughSvg=rough.svg(svg);
   const drawn=new Map();
+  const activeTimelines=new Set();
   let batchRendering=false;
 
   function clear(){
+    for(const timeline of activeTimelines) timeline.kill?.();
+    activeTimelines.clear();
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     drawn.clear();
     batchRendering=false;
@@ -147,24 +151,36 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
     clear();
     const anchors=new Map();
     try {
+      const plan=adaptOperations(expanded.operations);
+      const animations=[];
       batchRendering=true;
-      for(const operation of expanded.operations){
-        drawOperation(operation);
-        anchors.set(operation.options?.nom??operation.id,{x:operation.x,y:operation.y});
+      for(const operation of plan.operations){
+        if(operation.op==="dw"){
+          drawOperation(operation);
+          anchors.set(operation.options?.nom??operation.id,{x:operation.x,y:operation.y});
+        }else if(operation.op==="da"){
+          animations.push(operation);
+        }
       }
-      drawConnectorLayer(svg,roughSvg,expanded,anchors,options);
+      const composition={...expanded,composition:{
+        ...(expanded.composition??{}),
+        relations:[...(expanded.composition?.relations??[]),...plan.relations]
+      }};
+      drawConnectorLayer(svg,roughSvg,composition,anchors,options);
+      if(composition.composition?.titre){
+        const title=svgElement(svg.ownerDocument,"text",{x:options.width/2,y:32,"text-anchor":"middle","font-size":20,fill:options.ink,"font-family":"sans-serif"});
+        title.textContent=composition.composition.titre;
+        svg.appendChild(title);
+      }
+      batchRendering=false;
+      reveal(svg,gsap,1.1,0,options);
+      for(const operation of animations) animate(operation.name,operation.animation,operation.options??{});
     } catch(error) {
       clear();
       throw error;
     } finally {
       batchRendering=false;
     }
-    if(expanded.composition?.titre){
-      const title=svgElement(svg.ownerDocument,"text",{x:options.width/2,y:32,"text-anchor":"middle","font-size":20,fill:options.ink,"font-family":"sans-serif"});
-      title.textContent=expanded.composition.titre;
-      svg.appendChild(title);
-    }
-    reveal(svg,gsap,1.1,0,options);
     return {svg,drawn:new Map(drawn)};
   }
 
@@ -182,6 +198,8 @@ export function createRoughRenderer({ svg, registry, rough, gsap = null, ...sett
       timeline.to(entry.group,{opacity:0.35,duration:0.25}).to(entry.group,{opacity:1,duration:0.25});
     }
     if(params.loop===true) timeline.repeat(-1);
+    activeTimelines.add(timeline);
+    timeline.eventCallback?.("onComplete",()=>activeTimelines.delete(timeline));
     return timeline;
   }
 
