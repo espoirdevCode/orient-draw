@@ -74,7 +74,7 @@ export const INFORMATIQUE_OBJECTS = Object.freeze([
     }
   }],
   ["memoire-vive", {
-    ...shared,titre:"Barrette de mémoire vive",aliases:["RAM","mémoire RAM","barrette RAM"],archetype:"composant",
+    ...shared,titre:"Barrette de mémoire vive",aliases:["RAM","mémoire RAM","barrette RAM"],archetype:"outil",
     mots:["mémoire","données temporaires","stockage temporaire"],box:{normal:[190,90]},
     draw(group,p){
       R(p,-78,-20,156,40,{...dark,strokeWidth:2.2});
@@ -88,7 +88,7 @@ export const INFORMATIQUE_OBJECTS = Object.freeze([
     }
   }],
   ["disque-de-stockage", {
-    ...shared,titre:"Disque de stockage",aliases:["disque dur","SSD","HDD","stockage"],archetype:"composant",
+    ...shared,titre:"Disque de stockage",aliases:["disque dur","SSD","HDD","stockage"],archetype:"outil",
     mots:["conserver les fichiers","données","disque"],box:{normal:[150,130]},
     draw(group,p){
       R(p,-58,-43,116,86,{...metal,strokeWidth:2.3});
